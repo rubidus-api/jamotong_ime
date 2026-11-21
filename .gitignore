@@ -56,23 +56,8 @@ resources/cache/
 /examples/standard-tsf-lab/dist/
 /examples/standard-tsf-lab/dist32/
 
-# agy-only customization layer (local; see rootsator RFC-0001)
+# agy-only customization layer (local)
 /.agents/
 
-# ── Private layout (links into the private sibling; kit 0.10.0) ──
-/scripts/gate.sh
-/scripts/worklog.sh
-/docs/agents
-/docs/rfc
-/docs/research
-/docs/benchmark
-/docs/backlogs
-/docs/plans
-/docs/requirements
-/docs/resources
-/docs/tests
-/scripts/sot-check.sh
-/scripts/claim.sh
-/scripts/install-hook.sh
-/scripts/readme-topline.sh
-/scripts/commit-both.sh
+# ── Private layout and local tooling (zero symlinks; kit 0.16.0) ──────
+/.cache/
