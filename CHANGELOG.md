@@ -3,6 +3,11 @@
 이 프로젝트의 주요 변경 사항을 기록한다. [Keep a Changelog](https://keepachangelog.com) 형식과
 [Semantic Versioning](https://semver.org)(MAJOR.MINOR.PATCH — 비호환 변경 / 신규 기능 / 버그 수정)을 따른다.
 
+## [0.76.9] - 2026-12-10
+
+### Changed
+- **프로젝트 배경을 새로 썼다**: 사용 설명서 사이트 첫 화면과 README 에 자모통이 어떻게 시작했는지(크롬 원격 데스크톱의 오른쪽 Shift), 왜 TSF 로 직접 만들었는지, 구버전 IME·호환 계층·TSF·새 UI 앱이 엇갈려 어려웠던 점, 목표가 아직 진행 중이라는 것을 적었다. 프로그램 동작은 0.76.8 과 같다.
+
 ## [0.76.8] - 2026-12-09
 
 ### Fixed
