@@ -1,4 +1,4 @@
-[한국어](README.ko.md) | **English** — **Jamotong v0.76.7** — [MSI](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.7/jamotong-0.76.7.msi) · [ZIP](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.7/jamotong-0.76.7.zip) · [Cleanup tool](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.7/jamotong-cleanup-0.76.7.exe)
+[한국어](README.ko.md) | **English** — **Jamotong v0.76.8** — [MSI](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-0.76.8.msi) · [ZIP](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-0.76.8.zip) · [Cleanup tool](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-cleanup-0.76.8.exe)
 
 # Jamotong (자모통)
 
@@ -32,9 +32,9 @@ Korean on Windows and wants a small, offline IME whose keyboard layouts are plai
 
 | | Latest release (direct download) |
 |---|---|
-| **Jamotong installer package (recommended)** | **[jamotong-0.76.7.msi](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.7/jamotong-0.76.7.msi)** — double-click to install (English or Korean, you choose the folder). **One file**: tick Chinese Simplified, Chinese Traditional or Japanese on the features page to install them too (about 21 MB with all three); remove it from Installed apps |
-| Jamotong zip (no installer) | [jamotong-0.76.7.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.7/jamotong-0.76.7.zip) — the same files, to place and register by hand (see [Installing and removing](https://rubidus-api.github.io/jamotong_ime/en/manual/manual-01-install.html)) |
-| Cleanup tool | [jamotong-cleanup-0.76.7.exe](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.7/jamotong-cleanup-0.76.7.exe) — removes **every version** of Jamotong from this PC: the installer, the old language packs, a registration without an installer (zip), the old IMM32 input method and what they left; your settings only if you tick the box. In a folder you unpacked the zip into it removes the `jamotong*` files, and common names such as README or LICENSE only if the folder is named `Jamotong` or `jamotong-<version>` and the program is in it (anything else, such as a source folder `jamotong_ime`, is left in place and logged). Run it, approve the administrator prompt, Remove all; if it asks for a restart, restart and run it again |
+| **Jamotong installer package (recommended)** | **[jamotong-0.76.8.msi](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-0.76.8.msi)** — double-click to install (English or Korean, you choose the folder). **One file**: tick Chinese Simplified, Chinese Traditional or Japanese on the features page to install them too (about 21 MB with all three); remove it from Installed apps |
+| Jamotong zip (no installer) | [jamotong-0.76.8.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-0.76.8.zip) — the same files, to place and register by hand (see [Installing and removing](https://rubidus-api.github.io/jamotong_ime/en/manual/manual-01-install.html)) |
+| Cleanup tool | [jamotong-cleanup-0.76.8.exe](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-cleanup-0.76.8.exe) — removes **every version** of Jamotong from this PC: the installer, the old language packs, a registration without an installer (zip), the old IMM32 input method and what they left; your settings only if you tick the box. In a folder you unpacked the zip into it removes the `jamotong*` files, and common names such as README or LICENSE only if the folder is named `Jamotong` or `jamotong-<version>` and the program is in it (anything else, such as a source folder `jamotong_ime`, is left in place and logged). Run it, approve the administrator prompt, Remove all; if it asks for a restart, restart and run it again |
 | Input-list repair tool | [jamotong-ime-list-repair-0.18.0.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.18.0/jamotong-ime-list-repair-0.18.0.zip) — when Win+Space shows IMEs you never installed (README inside) |
 
 All versions and release notes: [Releases](https://github.com/rubidus-api/jamotong_ime/releases)
@@ -43,6 +43,8 @@ Double-click the MSI: it asks for administrator rights once (an input method is 
 installs into `C:\Program Files\Jamotong` or a folder you choose, and never forces a restart. Then press
 `Win+Space` and pick **Jamotong IME**. Silent install, the zip, upgrades, the install-folder rule and removal:
 [Installing and removing](https://rubidus-api.github.io/jamotong_ime/en/manual/manual-01-install.html).
+Without the installer (the zip): copy the files to an admin-only folder such as `C:\Program Files\Jamotong` and run
+`jamotong.exe --register` there from an administrator prompt; `jamotong.exe --unregister` removes it again.
 
 ## Quick start
 
