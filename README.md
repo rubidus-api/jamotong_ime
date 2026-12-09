@@ -1,4 +1,4 @@
-[한국어](README.ko.md) | **English** — **Jamotong v0.76.8** — [MSI](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-0.76.8.msi) · [ZIP](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-0.76.8.zip) · [Cleanup tool](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-cleanup-0.76.8.exe)
+[한국어](README.ko.md) | **English** — **Jamotong v0.76.8** — [Pages](https://rubidus-api.github.io/jamotong_ime/) — [MSI](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-0.76.8.msi) · [ZIP](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-0.76.8.zip) · [Cleanup tool](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-cleanup-0.76.8.exe) · [Manual(en)](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-manual-0.76.8-en.pdf) · [Manual(ko)](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.8/jamotong-manual-0.76.8-ko.pdf)
 
 # Jamotong (자모통)
 
