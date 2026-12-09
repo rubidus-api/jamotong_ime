@@ -99,6 +99,8 @@ static bool CommitText(JamotongTextService *obj, ITfContext *pic, const wchar_t 
     return SUCCEEDED(hr);
 }
 
+static void ClickHook_Sync(JamotongTextService *obj);   // 칩에 든 음절과 문서 클릭 (아래 정의)
+
 // FSM 결과 출력 → 커밋(확정 음절) + 조합 미리보기 오버레이 갱신(RFC-0002).
 //   g_configLock 재진입: OnKeyDown(락 보유)에서도, KeyUp(무락)에서도 안전.
 static bool OutputResult(JamotongTextService *obj, ITfContext *pic, FsmResult res, BOOL isFlush) {
@@ -143,6 +145,7 @@ static bool OutputResult(JamotongTextService *obj, ITfContext *pic, FsmResult re
                      res.commitChar ? 1 : 0, obj->lastCaretValid ? "TextExt" : "GUITI");
             wchar_t s[2] = { res.preeditChar, L'\0' };
             PreeditOverlay_Show(&rc, s, face, pvSize);
+            ClickHook_Sync(obj);
             return ok;
         }
         JamoDiag("CHIP no-rect (TextExt fail + GUIThreadInfo fail) -> hide");
@@ -150,12 +153,14 @@ static bool OutputResult(JamotongTextService *obj, ITfContext *pic, FsmResult re
     obj->prevChipValid = FALSE;   // 표시 안 함 → 비교 기준 리셋
     obj->chipPendingAdv = 0;
     PreeditOverlay_Hide();   // preedit 없음/옵션 꺼짐/좌표 불명 → 숨김
+    ClickHook_Sync(obj);     // 미리보기를 끈 설정에서도 음절은 들고 있다 — 클릭은 똑같이 옮긴다
     return ok;
 }
 
 static void ResetComposition(JamotongTextService *obj);
 static bool OutputResultSeq(JamotongTextService *obj, ITfContext *pic, FsmResult res, BOOL isFlush);
-typedef enum { TRANS_WHY_FOCUS, TRANS_WHY_KEY, TRANS_WHY_EXTERNAL } TransWhy;
+typedef enum { TRANS_WHY_FOCUS, TRANS_WHY_KEY, TRANS_WHY_EXTERNAL, TRANS_WHY_CLICK } TransWhy;
+static void ClickHook_Sync(JamotongTextService *obj);
 static void Jamotong_Transition(JamotongTextService *obj, TransWhy why, ITfContext *pic);
 
 // 무간섭(직접 입력) 모드 토글 — 조합·팝업을 정리하고 레지스트리에 기록·발행한다.
@@ -292,8 +297,9 @@ static void Jamotong_Transition(JamotongTextService *obj, TransWhy why, ITfConte
             OutputResultSeq(obj, pic, res, TRUE);   // 키 이벤트 안 — 동기 세션 허용
         }
     } else {
-        Transition_FlushSeq(obj, why == TRANS_WHY_FOCUS ? "focus" : "ext-switch");
-        Transition_FlushComposition(obj, why == TRANS_WHY_FOCUS ? "focus" : "ext-switch");
+        const char *wn = why == TRANS_WHY_FOCUS ? "focus" : why == TRANS_WHY_CLICK ? "click" : "ext-switch";
+        Transition_FlushSeq(obj, wn);
+        Transition_FlushComposition(obj, wn);
     }
     Jamotong_FoldInput(obj);             // 접는 일은 한 곳에만 (B3)
 }
@@ -301,6 +307,60 @@ static void Jamotong_Transition(JamotongTextService *obj, TransWhy why, ITfConte
 // 밖(언어바 클릭·표시기·compartment 통지)에서 자판이 바뀔 때. 이름은 기존 호출부 호환.
 void Jamotong_FlushForExternalSwitch(JamotongTextService *obj) {
     Jamotong_Transition(obj, TRANS_WHY_EXTERNAL, NULL);
+}
+
+// ── 칩에 든 음절과 문서 클릭 (2026-12-09, 오너 결정: 스레드 마우스 훅) ─────────────────────────
+// 확정 전용 경로(단명 문서 — 크롬·EDIT·콘솔)는 조합 중 음절을 칩에만 둔다. 같은 문서 안을 클릭하면
+// 포커스 알림이 없어 음절이 칩에 남고, 다음 키에서 **옮겨진 캐럿**에 확정되었다(크롬 실기 보고 2026-12-09).
+// 칩이 음절을 든 동안만 이 스레드에 WH_MOUSE 훅을 걸어, 버튼 누름이 창에 닿기 전에 포커스 이동과 같은
+// 경로(Jamotong_Transition)로 원래 자리에 확정한다. 전역 훅이 아니다 — 다른 앱에 들어가지 않는다.
+// 훅 안에서는 훅을 떼지 않는다(콜백 도중 해제를 피한다): 다음 동기화(키·Deactivate)에서 뗀다.
+static _Thread_local HHOOK t_clickHook = NULL;
+static _Thread_local JamotongTextService *t_clickObj = NULL;
+static _Thread_local int t_inClickHook = 0;
+static volatile LONG g_clickHooks = 0;   // DllCanUnloadNow: 훅 콜백은 이 DLL 안에 있다
+bool Jamotong_HasClickHooks(void) { return g_clickHooks != 0; }
+
+static int ClickHeld(const JamotongTextService *obj) {
+    return obj->fsm.state != STATE_EMPTY || obj->seqKb.pending[0] || SeqKb_Reading(&obj->seqKb)[0];
+}
+
+static LRESULT CALLBACK ClickHookProc(int code, WPARAM wp, LPARAM lp) {
+    JamotongTextService *obj = t_clickObj;
+    if (code == HC_ACTION && obj && !t_inClickHook && Trans_ClickIsButtonDown((unsigned)wp)) {
+        const MOUSEHOOKSTRUCT *m = (const MOUSEHOOKSTRUCT *)lp;
+        int own = m && m->hwnd && (HINSTANCE)GetWindowLongPtrW(m->hwnd, GWLP_HINSTANCE) == g_hInst;
+        if (Trans_ClickCommits(ClickHeld(obj), JamoComp_IsActive(obj) ? 1 : 0, own, Jamotong_InOurEdit() ? 1 : 0)) {
+            JamoDiag("CLICK msg=0x%04X before the click: commit in place", (unsigned)wp);
+            t_inClickHook = 1;
+            EnterCriticalSection(&g_configLock);
+            Jamotong_Transition(obj, TRANS_WHY_CLICK, NULL);   // 포커스 이동과 같은 확정 + 접기
+            LeaveCriticalSection(&g_configLock);
+            t_inClickHook = 0;
+        }
+    }
+    return CallNextHookEx(t_clickHook, code, wp, lp);
+}
+
+static void ClickHook_Remove(void) {
+    if (!t_clickHook) return;
+    UnhookWindowsHookEx(t_clickHook);
+    t_clickHook = NULL; t_clickObj = NULL;
+    InterlockedDecrement(&g_clickHooks);
+}
+
+// 표시를 바꾼 뒤마다 부른다: 칩이 음절을 들었으면 걸고, 아니면 뗀다.
+static void ClickHook_Sync(JamotongTextService *obj) {
+    if (t_inClickHook) return;
+    if (Trans_ClickHookWanted(ClickHeld(obj), JamoComp_IsActive(obj) ? 1 : 0)) {
+        if (t_clickHook) { t_clickObj = obj; return; }
+        HHOOK h = SetWindowsHookExW(WH_MOUSE, ClickHookProc, NULL, GetCurrentThreadId());
+        if (!h) { JamoDiag("CLICK hook failed err=%lu", (unsigned long)GetLastError()); return; }
+        t_clickHook = h; t_clickObj = obj;
+        InterlockedIncrement(&g_clickHooks);
+    } else {
+        ClickHook_Remove();
+    }
 }
 
 // 키(단축키·preserved key)로 자판을 돌릴 때 — 두 진입점이 같은 순서를 쓴다.
@@ -333,6 +393,7 @@ static void ResetComposition(JamotongTextService *obj) {
     obj->chipPendingAdv = 0;
     PreeditOverlay_Hide();
     CompTarget_Clear(obj);         // 조합이 끝났다 — 다음 조합은 대상을 새로 기억한다 (W1-09)
+    ClickHook_Sync(obj);           // 든 것이 없다 — 클릭 훅을 뗀다(훅 안이면 다음 동기화에서)
 }
 
 // 순차 FSM 결과 출력 — RFC-0010 분기: 비단명 컨텍스트(표준 composition 지원)는 문서 인라인
@@ -1102,6 +1163,7 @@ static void SeqApply(JamotongTextService *obj, ITfContext *pic, const SeqResult 
                             obj->config.options.previewFontSize);
     else
         PreeditOverlay_Hide();
+    ClickHook_Sync(obj);   // 순차 입력의 읽기도 칩에만 있다 (클릭 전에 확정)
 }
 
 // `text` 동작이 낸 글자열을 **문서 편집 경로**로 넣는다 (B11 잔여). 합성 유니코드 입력은 시스템
@@ -2518,6 +2580,7 @@ static HRESULT STDMETHODCALLTYPE TIP_Deactivate(ITfTextInputProcessor *pThis) {
     Transition_FlushSeq(obj, "deactivate");
     Transition_FlushComposition(obj, "deactivate");
     Jamotong_FoldInput(obj);
+    t_inClickHook = 0; ClickHook_Remove();   // 훅 콜백이 이 서비스를 가리킨 채 남지 않게
     JamoComp_Release(obj);   // RFC-0010: 남은 인라인 조합 확정(텍스트 보존) + 참조/캐시 정리
     CompTarget_Clear(obj);        // W1-09 대상·보류가 쥔 문맥 참조를 놓는다
     Jamotong_PendingClear(obj);

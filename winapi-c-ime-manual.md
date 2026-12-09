@@ -3037,6 +3037,33 @@ showed `こo`). The fix is to mark the key as consumed and drop exactly one foll
 Calling `TranslateMessage` again in the subclass is the opposite error and doubles every key
 the automaton did not eat.
 
+### 13.10 A syllable held in the chip and a click in the document — commit before the click moves the caret (2026-12-09)
+
+The commit-only path (the transitory documents of §13.0) keeps the syllable being composed in the chip
+(overlay), not in the document. A focus change to another document commits it to the remembered target
+(§13.7), but **a click inside the same document produces no TSF focus notification at all.** The syllable stays
+in the chip, and when the next key commits it the caret has already moved to the click — "the character jumps
+to where I clicked".
+
+- **Chrome and Edge are in this class.** Chromium's TSF document reports `dwStaticFlags = 0xC`
+  (`TS_SS_TRANSITORY | TS_SS_NOHIDDENTEXT`), so it takes the commit-only path rather than standard composition
+  (measured with the diagnostic log, Edge, 2026-12-09). A CUAS EDIT such as a WinForms text box reports `0x4`.
+  The symptom is the same in both.
+- **The fix**: only while the chip holds a syllable (or a sequence-input reading), install a `WH_MOUSE` hook on
+  that input thread with `SetWindowsHookExW(WH_MOUSE, proc, NULL, GetCurrentThreadId())`. A thread hook does not
+  enter other applications (a global hook was built and reverted on 2026-09-24). The hook runs **before** the
+  button-down message reaches the window procedure, so committing there through the same path as a focus change
+  (`EM_REPLACESEL` for EDIT, otherwise a `TF_ES_ASYNCDONTCARE` edit session) lands while the caret is still in the
+  original place. Measured: in Edge the `INSERT` ran before the click was processed (`ASYNCDONTCARE` was granted
+  synchronously).
+- Filters: client-area button-downs only (non-client downs, the title bar and scroll bars, do not move the caret);
+  only when no inline composition is active (the host keeps that text in place); not on Jamotong's own windows
+  (candidates, chip; checked with `GWLP_HINSTANCE`); never inside our own edit session. The decision is a pure
+  function (`Trans_Click*`) with its own tests.
+- Trap: do not unhook **inside** the hook callback. Even when the commit clears the state, removal waits for the
+  next sync (a key or Deactivate). The callback lives in the DLL, so `DllCanUnloadNow` returns `S_FALSE` while a
+  hook is installed. Per-thread state is `_Thread_local`.
+
 ## 14. Standard contracts we were not using
 
 *(Survey of 2026-08-20. Basis: Microsoft Learn docs plus structural analysis of public IMEs.

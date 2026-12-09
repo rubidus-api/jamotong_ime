@@ -35,10 +35,12 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
 // RFC-0008 W0-02: COM 참조만 보면 부족하다 — 우리가 건 타이머의 콜백은 이 DLL 안에 있다.
 // 보류 중인 것이 하나라도 있으면 아직 내리면 안 된다.
 bool Jamotong_HasPendingTimers(void);
+bool Jamotong_HasClickHooks(void);   // 칩 음절 클릭 훅 (text_service.c) — 콜백이 이 DLL 안에 있다
 
 STDAPI DllCanUnloadNow(void) {
     if (g_DllRefCount != 0) return S_FALSE;
     if (Jamotong_HasPendingTimers()) return S_FALSE;
+    if (Jamotong_HasClickHooks()) return S_FALSE;
     Jamo_UnregisterClasses();   // W2-05: 로더 잠금 밖, 인스턴스 0 인 지금
     return S_OK;
 }

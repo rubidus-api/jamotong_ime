@@ -3,7 +3,7 @@
 //   포커스를 떠날 때 남은 음절은 **조합을 시작한 대상**에 정확히 한 번 확정한다(버리지 않는다).
 //   알림 시점엔 포커스가 이미 새 창에 있으므로 '지금 포커스'가 아니라 '기억한 대상'에 넣는다.
 //   넣지 못하면 대상에 묶어 보류하고, 그 대상으로 돌아와 키를 칠 때 한 번 재시도한다.
-// 네이티브 테스트: jamotong-private/test/transition_test.c (T020)
+// 네이티브 테스트: 내부 시험 모음 T020
 
 typedef enum TransFlushAction {
     TRANS_NONE = 0,            // 남은 음절 없음
@@ -36,3 +36,15 @@ typedef enum TransResendRoute {
 // target_known: 예약 때 포커스 창을 알았는가. target_alive: 그 창이 아직 있는가.
 // target_is_edit: 그 창이 EDIT 계열인가. focus_is_target: 지금 포커스가 그 창인가.
 TransResendRoute Trans_ResendRoute(int target_known, int target_alive, int target_is_edit, int focus_is_target);
+
+// ── 칩에 든 음절과 문서 클릭 (2026-12-09, 오너 결정: 스레드 마우스 훅) ─────────────────────────
+// 확정 전용 경로(단명 문서 — 크롬·EDIT·콘솔)는 조합 중 음절을 문서 밖 칩에만 둔다. 그대로 두면 클릭이
+// 캐럿을 옮긴 뒤 다음 키에서 확정되어 글자가 클릭한 곳에 들어간다. 그 스레드의 마우스 훅이 버튼 누름을
+// 클릭이 처리되기 **전에** 보고, 원래 자리(아직 캐럿이 있는 곳)에 확정한다.
+// msg: 마우스 메시지 번호. 클라이언트 영역 버튼 누름(더블클릭 포함)만 1. NC 누름(제목줄·스크롤바)은 캐럿을 옮기지 않는다.
+int Trans_ClickIsButtonDown(unsigned msg);
+// held: 칩에 음절·읽기가 있는가. inline_active: 인라인 조합(호스트가 제자리에 둔다).
+// own_window: 누른 창이 자모통 창(후보창·칩·코드 입력)인가. in_our_edit: 우리 편집 세션 안인가.
+int Trans_ClickCommits(int held, int inline_active, int own_window, int in_our_edit);
+// 훅을 걸어 둘 때인가 — 칩이 음절을 든 동안에만 (그 밖에는 마우스 메시지마다 부르지 않는다).
+int Trans_ClickHookWanted(int held, int inline_active);

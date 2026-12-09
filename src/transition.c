@@ -24,3 +24,22 @@ TransResendRoute Trans_ResendRoute(int target_known, int target_alive, int targe
     if (target_is_edit) return TRANS_RESEND_POST;
     return focus_is_target ? TRANS_RESEND_SENDINPUT : TRANS_RESEND_DROP;
 }
+
+int Trans_ClickIsButtonDown(unsigned msg) {
+    switch (msg) {
+        case 0x0201: case 0x0203:   // WM_LBUTTONDOWN, WM_LBUTTONDBLCLK
+        case 0x0204: case 0x0206:   // WM_RBUTTONDOWN, WM_RBUTTONDBLCLK
+        case 0x0207: case 0x0209:   // WM_MBUTTONDOWN, WM_MBUTTONDBLCLK
+        case 0x020B: case 0x020D:   // WM_XBUTTONDOWN, WM_XBUTTONDBLCLK
+            return 1;
+    }
+    return 0;
+}
+
+int Trans_ClickCommits(int held, int inline_active, int own_window, int in_our_edit) {
+    return held && !inline_active && !own_window && !in_our_edit;
+}
+
+int Trans_ClickHookWanted(int held, int inline_active) {
+    return held && !inline_active;
+}
