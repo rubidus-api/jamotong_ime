@@ -112,7 +112,7 @@ static LRESULT CALLBACK CodeInputWndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM 
 
             HFONT of = (HFONT)SelectObject(hdc, g_fontUi);
             wchar_t line[32];
-            swprintf(line, 32, L"U+%s_", g_hexLen ? g_hex : L"");
+            swprintf(line, 32, L"U+%ls_", g_hexLen ? g_hex : L"");
             SetTextColor(hdc, col.text);
             TextOutW(hdc, S(10), S(8), line, (int)wcslen(line));
             SetTextColor(hdc, col.dim);

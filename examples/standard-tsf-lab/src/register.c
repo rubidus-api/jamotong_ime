@@ -20,7 +20,7 @@ static HRESULT RegisterComServer(void) {
     StringFromGUID2(&CLSID_LabService, gs, 64);
 
     HKEY hk = NULL, hs = NULL;
-    swprintf(key, 160, L"CLSID\\%s", gs);
+    swprintf(key, 160, L"CLSID\\%ls", gs);
     if (RegCreateKeyExW(HKEY_CLASSES_ROOT, key, 0, NULL, 0, KEY_WRITE, NULL, &hk, NULL))
         return E_ACCESSDENIED;
     RegSetValueExW(hk, NULL, 0, REG_SZ, (const BYTE*)LAB_DISPLAY_NAME,
@@ -39,9 +39,9 @@ static HRESULT RegisterComServer(void) {
 static void UnregisterComServer(void) {
     WCHAR key[160], gs[64];
     StringFromGUID2(&CLSID_LabService, gs, 64);
-    swprintf(key, 160, L"CLSID\\%s\\InprocServer32", gs);
+    swprintf(key, 160, L"CLSID\\%ls\\InprocServer32", gs);
     RegDeleteKeyW(HKEY_CLASSES_ROOT, key);
-    swprintf(key, 160, L"CLSID\\%s", gs);
+    swprintf(key, 160, L"CLSID\\%ls", gs);
     RegDeleteKeyW(HKEY_CLASSES_ROOT, key);
 }
 

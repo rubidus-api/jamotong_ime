@@ -251,7 +251,7 @@ STDAPI DllRegisterServer(void) {
 
     /* (1) HKCR\CLSID\{...}\InprocServer32 = DLL 경로, ThreadingModel = Apartment */
     HKEY hk = NULL, hs = NULL;
-    swprintf(key, 128, L"CLSID\\%s", gs);
+    swprintf(key, 128, L"CLSID\\%ls", gs);
     if (RegCreateKeyExW(HKEY_CLASSES_ROOT, key, 0, NULL, 0, KEY_WRITE, NULL, &hk, NULL)) return E_FAIL;
     RegSetValueExW(hk, NULL, 0, REG_SZ, (const BYTE*)L"Minimal TIP", sizeof(L"Minimal TIP"));
     if (!RegCreateKeyExW(hk, L"InprocServer32", 0, NULL, 0, KEY_WRITE, NULL, &hs, NULL)) {
@@ -303,9 +303,9 @@ STDAPI DllUnregisterServer(void) {
         }
         CoUninitialize();
     }
-    swprintf(key, 128, L"CLSID\\%s\\InprocServer32", gs);
+    swprintf(key, 128, L"CLSID\\%ls\\InprocServer32", gs);
     RegDeleteKeyW(HKEY_CLASSES_ROOT, key);
-    swprintf(key, 128, L"CLSID\\%s", gs);
+    swprintf(key, 128, L"CLSID\\%ls", gs);
     RegDeleteKeyW(HKEY_CLASSES_ROOT, key);
     return S_OK;
 }

@@ -1442,7 +1442,7 @@ static HRESULT STDMETHODCALLTYPE KES_OnTestKeyDown(ITfKeyEventSink *pThis, ITfCo
                 if (pfEaten) *pfEaten = TRUE;
                 goto tk_done;
             }
-            // Esc = 조합 취소 탈출구 (순차 FSM·모아치기 공통) — 갇힌 조합/칩을 확실히 비운다.
+            // Esc: 조합 중이면 예측-소비 — OnKeyDown 이 음절을 확정하고 Esc 를 재전달한다(떼지 않은 모아치기 글쇠는 취소).
             if (wParam == VK_ESCAPE && (obj->fsm.state != STATE_EMPTY || obj->chord.activeKeys > 0)) {
                 if (pfEaten) *pfEaten = TRUE;
                 goto tk_done;
@@ -2024,9 +2024,11 @@ static HRESULT STDMETHODCALLTYPE KES_OnKeyDown(ITfKeyEventSink *pThis, ITfContex
 
     if (layout && (layout->type == LAYOUT_TYPE_KOREAN_FSM || layout->type == LAYOUT_TYPE_HANGUL_CUSTOM)) {
         const HangulLayout *hl = (const HangulLayout*)layout->pHangulLayout;
-        // Esc = 조합 취소 (확정하지 않고 비움) — MS IME 관례이자, 상태가 어긋난 조합/칩의
-        // 확실한 탈출구(순차 FSM·모아치기 공통. 실기 2026-07-08 '갇힌 글자' 대응).
-        if (wParam == VK_ESCAPE && (obj->fsm.state != STATE_EMPTY || obj->chord.activeKeys > 0)) {
+        // Esc 와 조합 (오너 2026-12-12, W-20261212-1430): 조합 중인 음절은 버리지 않는다. Microsoft IME 처럼
+        // 음절을 확정하고 Esc 는 앱에 넘긴다 — 아래 '비자모 키' 길(확정 → 지연 재전달, Enter 와 같음)이 맡는다.
+        // 갇힌 조합/칩의 탈출구(2026-07-08)도 확정으로 풀린다. 아직 떼지 않은 모아치기 글쇠(음절 전, fsm 비어 있음)만
+        // 예전처럼 취소한다.
+        if (wParam == VK_ESCAPE && obj->chord.activeKeys > 0 && obj->fsm.state == STATE_EMPTY) {
             JamoComp_Cancel(obj);   // RFC-0010: 인라인 조합 텍스트를 문서에서 제거 (취소 관례)
             ResetComposition(obj);
             if (pfEaten) *pfEaten = TRUE;

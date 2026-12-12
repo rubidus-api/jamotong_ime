@@ -616,25 +616,25 @@ HRESULT WINAPI DllInstall(BOOL bInstall, LPCWSTR pszCmdLine)
 
     if (bInstall) {
         // COM (HKCU Classes — COM 이 HKLM 위에 병합)
-        swprintf(sub, 512, L"Software\\Classes\\CLSID\\%s", cls);
+        swprintf(sub, 512, L"Software\\Classes\\CLSID\\%ls", cls);
         RegSetStrW(HKEY_CURRENT_USER, sub, NULL, L"jamotong conf-lab TIP (per-user)");
-        swprintf(sub, 512, L"Software\\Classes\\CLSID\\%s\\InProcServer32", cls);
+        swprintf(sub, 512, L"Software\\Classes\\CLSID\\%ls\\InProcServer32", cls);
         RegSetStrW(HKEY_CURRENT_USER, sub, NULL, path);
         RegSetStrW(HKEY_CURRENT_USER, sub, L"ThreadingModel", L"Apartment");
         // CTF\TIP 트리 (HKLM 구조를 HKCU 에 복제 — 전환기가 읽는지가 실험)
-        swprintf(sub, 512, L"Software\\Microsoft\\CTF\\TIP\\%s\\LanguageProfile\\0x00000412\\%s", cls, prof);
+        swprintf(sub, 512, L"Software\\Microsoft\\CTF\\TIP\\%ls\\LanguageProfile\\0x00000412\\%ls", cls, prof);
         RegSetStrW(HKEY_CURRENT_USER, sub, L"Description", L"jamotong conf-lab (per-user)");
         RegSetDwW (HKEY_CURRENT_USER, sub, L"Enable", 1);
-        swprintf(sub, 512, L"Software\\Microsoft\\CTF\\TIP\\%s\\Category\\Category\\%s\\%s", cls, kCatKeyboard, cls);
+        swprintf(sub, 512, L"Software\\Microsoft\\CTF\\TIP\\%ls\\Category\\Category\\%ls\\%ls", cls, kCatKeyboard, cls);
         RegSetStrW(HKEY_CURRENT_USER, sub, NULL, L"");
-        swprintf(sub, 512, L"Software\\Microsoft\\CTF\\TIP\\%s\\Category\\Item\\%s\\%s", cls, cls, kCatKeyboard);
+        swprintf(sub, 512, L"Software\\Microsoft\\CTF\\TIP\\%ls\\Category\\Item\\%ls\\%ls", cls, cls, kCatKeyboard);
         RegSetStrW(HKEY_CURRENT_USER, sub, NULL, L"");
         logf_("E1 per-user registration written (HKCU only)");
         return S_OK;
     } else {
-        swprintf(sub, 512, L"Software\\Microsoft\\CTF\\TIP\\%s", cls);
+        swprintf(sub, 512, L"Software\\Microsoft\\CTF\\TIP\\%ls", cls);
         RegDeleteTreeW(HKEY_CURRENT_USER, sub);
-        swprintf(sub, 512, L"Software\\Classes\\CLSID\\%s", cls);
+        swprintf(sub, 512, L"Software\\Classes\\CLSID\\%ls", cls);
         RegDeleteTreeW(HKEY_CURRENT_USER, sub);
         logf_("E1 per-user registration removed");
         return S_OK;
@@ -648,7 +648,7 @@ HRESULT WINAPI DllRegisterServer(void)
 
     if (!GetModuleFileNameW(g_hInst, path, MAX_PATH)) return E_FAIL;
     guid_to_str(&CLSID_ConfLabTip, clsidStr, ARRAYSIZE(clsidStr));
-    swprintf(key, ARRAYSIZE(key), L"CLSID\\%s", clsidStr);
+    swprintf(key, ARRAYSIZE(key), L"CLSID\\%ls", clsidStr);
 
     if (RegCreateKeyExW(HKEY_CLASSES_ROOT, key, 0, NULL, 0, KEY_WRITE, NULL, &hk, NULL))
         return SELFREG_E_CLASS;
@@ -713,9 +713,9 @@ HRESULT WINAPI DllUnregisterServer(void)
     if (didInit) CoUninitialize();
 
     guid_to_str(&CLSID_ConfLabTip, clsidStr, ARRAYSIZE(clsidStr));
-    swprintf(key, ARRAYSIZE(key), L"CLSID\\%s\\InProcServer32", clsidStr);
+    swprintf(key, ARRAYSIZE(key), L"CLSID\\%ls\\InProcServer32", clsidStr);
     RegDeleteKeyW(HKEY_CLASSES_ROOT, key);
-    swprintf(key, ARRAYSIZE(key), L"CLSID\\%s", clsidStr);
+    swprintf(key, ARRAYSIZE(key), L"CLSID\\%ls", clsidStr);
     RegDeleteKeyW(HKEY_CLASSES_ROOT, key);
     return S_OK;
 }

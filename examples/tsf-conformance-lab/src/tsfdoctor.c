@@ -71,7 +71,7 @@ static void check_inproc(const GUID *clsid, WCHAR *pathOut, int cch, BOOL *exist
     *existsOut = FALSE;
 
     guid_str(clsid, cls, 64);
-    swprintf(key, 128, L"CLSID\\%s\\InProcServer32", cls);
+    swprintf(key, 128, L"CLSID\\%ls\\InProcServer32", cls);
     if (RegOpenKeyExW(HKEY_CLASSES_ROOT, key, 0, KEY_READ, &hk) != ERROR_SUCCESS) {
         wcscpy_s(pathOut, cch, L"(COM 등록 없음)");
         return;
@@ -98,20 +98,20 @@ static void print_profile(int idx, const TF_INPUTPROCESSORPROFILE *p,
     const char *kind = (p->dwProfileType == TF_PROFILETYPE_KEYBOARDLAYOUT)
                      ? "키보드배열" : "TIP(IME)";
 
-    wprintf(L"[%d] %S  langid=0x%04X\n", idx, kind, (unsigned)p->langid);
+    wprintf(L"[%d] %hs  langid=0x%04X\n", idx, kind, (unsigned)p->langid);
 
     if (pp && p->dwProfileType == TF_PROFILETYPE_INPUTPROCESSOR) {
         if (SUCCEEDED(ITfInputProcessorProfiles_GetLanguageProfileDescription(
                 pp, &p->clsid, p->langid, &p->guidProfile, &desc)) && desc) {
-            wprintf(L"     이름   : %s\n", desc);
+            wprintf(L"     이름   : %ls\n", desc);
             SysFreeString(desc);
         }
     }
-    wprintf(L"     CLSID  : %s\n", cls);
+    wprintf(L"     CLSID  : %ls\n", cls);
     if (p->dwProfileType == TF_PROFILETYPE_INPUTPROCESSOR)
-        wprintf(L"     Profile: %s\n", prof);
+        wprintf(L"     Profile: %ls\n", prof);
 
-    wprintf(L"     상태   : %s%s%s (flags=0x%08lX)\n",
+    wprintf(L"     상태   : %ls%ls%ls (flags=0x%08lX)\n",
             (p->dwFlags & TF_IPP_FLAG_ENABLED) ? L"사용가능 " : L"**사용안함** ",
             (p->dwFlags & TF_IPP_FLAG_ACTIVE)  ? L"현재활성 " : L"",
             (p->dwFlags & TF_IPP_FLAG_SUBSTITUTEDBYINPUTPROCESSOR) ? L"대체됨 " : L"",
@@ -119,7 +119,7 @@ static void print_profile(int idx, const TF_INPUTPROCESSORPROFILE *p,
 
     if (p->dwProfileType == TF_PROFILETYPE_INPUTPROCESSOR) {
         check_inproc(&p->clsid, path, MAX_PATH, &exists);
-        wprintf(L"     DLL    : %s  %s\n", path, exists ? L"[있음]" : L"[★파일 없음]");
+        wprintf(L"     DLL    : %ls  %ls\n", path, exists ? L"[있음]" : L"[★파일 없음]");
     }
     wprintf(L"\n");
 }
@@ -131,7 +131,7 @@ static void report_env(void)
     // ctfmon(입력 서비스)이 살아 있는가 — 죽어 있으면 전환도 표시기도 없다.
     // 프로세스 열거 대신 CTF 창 존재로 싸게 본다.
     HWND h = FindWindowW(L"CicMarshalWndClass", NULL);
-    wprintf(L"  CTF 마샬 창(ctfmon 생존 지표) : %s\n",
+    wprintf(L"  CTF 마샬 창(ctfmon 생존 지표) : %ls\n",
             h ? L"있음" : L"★없음 — 입력 서비스(ctfmon.exe)가 안 돌고 있을 수 있음");
 
     // 현재 스레드의 키보드 레이아웃/HKL
@@ -142,7 +142,7 @@ static void report_env(void)
     ITfThreadMgr *tm = NULL;
     HRESULT hr = CoCreateInstance(&CLSID_TF_ThreadMgr, NULL, CLSCTX_INPROC_SERVER,
                                   &IID_ITfThreadMgr, (void **)&tm);
-    wprintf(L"  ITfThreadMgr 생성            : hr=0x%08lX %s\n",
+    wprintf(L"  ITfThreadMgr 생성            : hr=0x%08lX %ls\n",
             (unsigned long)hr, SUCCEEDED(hr) ? L"OK" : L"★실패");
     if (tm) ITfThreadMgr_Release(tm);
 
@@ -153,7 +153,7 @@ static void report_env(void)
         DWORD cb = sizeof el;
         if (OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &tok)) {
             if (GetTokenInformation(tok, TokenElevation, &el, cb, &cb))
-                wprintf(L"  이 프로그램의 권한           : %s\n",
+                wprintf(L"  이 프로그램의 권한           : %ls\n",
                         el.TokenIsElevated ? L"★관리자(승격됨) — 일반 사용자 계정으로 다시 실행하세요"
                                            : L"일반 사용자 (올바름)");
             CloseHandle(tok);
@@ -252,7 +252,7 @@ int wmain(int argc, wchar_t **argv)
 
     if (doEnableJamotong || haveEnableClsid) {
         const GUID *want = doEnableJamotong ? &CLSID_Jamotong_T : &enableClsid;
-        wprintf(L"\n== 켜기: %s ==\n", doEnableJamotong ? L"Jamotong IME 만" : L"지정 CLSID 만");
+        wprintf(L"\n== 켜기: %ls ==\n", doEnableJamotong ? L"Jamotong IME 만" : L"지정 CLSID 만");
         int n = 0;
         for (int i = 0; i < g_profCount; i++) {
             TF_INPUTPROCESSORPROFILE *p = &g_prof[i];
@@ -264,7 +264,7 @@ int wmain(int argc, wchar_t **argv)
                      mgr, TF_PROFILETYPE_INPUTPROCESSOR, p->langid, &p->clsid,
                      &p->guidProfile, NULL,
                      TF_IPPMF_ENABLEPROFILE | TF_IPPMF_DONTCARECURRENTINPUTLANGUAGE);
-            wprintf(L"  [%d] 켜기 hr=0x%08lX %s\n", i, (unsigned long)hr, SUCCEEDED(hr) ? L"OK" : L"실패");
+            wprintf(L"  [%d] 켜기 hr=0x%08lX %ls\n", i, (unsigned long)hr, SUCCEEDED(hr) ? L"OK" : L"실패");
         }
         if (n == 0) wprintf(L"  해당 CLSID 의 프로파일이 등록되어 있지 않습니다 (설치 MSI 나 관리자 jamotong.exe --register 를 먼저).\n");
         wprintf(L"\n  Win+Space 로 확인하세요. 안 보이면 로그아웃 후 로그인.\n");
@@ -286,7 +286,7 @@ int wmain(int argc, wchar_t **argv)
             if (keep) continue;
             // 정식 API: 사용자별 사용 플래그를 끈다 (등록 자체는 건드리지 않는다)
             hr = ITfInputProcessorProfiles_EnableLanguageProfile(pp, &p->clsid, p->langid, &p->guidProfile, FALSE);
-            wprintf(L"  [%d] 끄기 langid=0x%04X hr=0x%08lX %s\n", i, (unsigned)p->langid, (unsigned long)hr, SUCCEEDED(hr) ? L"OK" : L"실패");
+            wprintf(L"  [%d] 끄기 langid=0x%04X hr=0x%08lX %ls\n", i, (unsigned)p->langid, (unsigned long)hr, SUCCEEDED(hr) ? L"OK" : L"실패");
             off++;
         }
         wprintf(L"\n  %d개 껐습니다. 로그아웃 후 로그인하면 Win+Space 목록에서 사라집니다 (ChsIME/ChtIME 도 내려감).\n", off);
@@ -299,7 +299,7 @@ int wmain(int argc, wchar_t **argv)
         hr = ITfInputProcessorProfileMgr_ActivateProfile(
                  mgr, p->dwProfileType, p->langid, &p->clsid, &p->guidProfile,
                  p->hkl, TF_IPPMF_ENABLEPROFILE | TF_IPPMF_FORSESSION);
-        wprintf(L"  전환 hr=0x%08lX %s\n", (unsigned long)hr,
+        wprintf(L"  전환 hr=0x%08lX %ls\n", (unsigned long)hr,
                 SUCCEEDED(hr) ? L"OK — 이제 아무 앱에서 글자를 쳐 보세요" : L"실패");
     }
 

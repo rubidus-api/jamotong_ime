@@ -27,13 +27,13 @@ static bool g_deferBodies;
 void PluginLoader_SetDeferBodies(bool on) { g_deferBodies = on; }
 static void LoadJmtDir(JamotongConfig *config, const wchar_t *dir) {
     wchar_t searchPath[MAX_PATH];
-    swprintf(searchPath, MAX_PATH, L"%s\\*.jmb", dir);
+    swprintf(searchPath, MAX_PATH, L"%ls\\*.jmb", dir);
     WIN32_FIND_DATAW fd;
     HANDLE hFind = FindFirstFileW(searchPath, &fd);
     if (hFind == INVALID_HANDLE_VALUE) return;
     do {
         wchar_t fullPath[MAX_PATH];
-        swprintf(fullPath, MAX_PATH, L"%s\\%s", dir, fd.cFileName);
+        swprintf(fullPath, MAX_PATH, L"%ls\\%ls", dir, fd.cFileName);
         LayoutConfig lc;
         memset(&lc, 0, sizeof(lc));
         JLayError lerr = JLAY_OK;

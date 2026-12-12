@@ -1,4 +1,4 @@
-**한국어** | [English](README.md) — **Jamotong v0.76.9** — [Pages](https://rubidus-api.github.io/jamotong_ime/) — [MSI](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.9/jamotong-0.76.9.msi) · [ZIP](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.9/jamotong-0.76.9.zip) · [Cleanup tool](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.9/jamotong-cleanup-0.76.9.exe) · [Manual(en)](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.9/jamotong-manual-0.76.9-en.pdf) · [Manual(ko)](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.9/jamotong-manual-0.76.9-ko.pdf)
+**한국어** | [English](README.md) — **Jamotong v0.76.10** — [Pages](https://rubidus-api.github.io/jamotong_ime/) — [MSI](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.msi) · [ZIP](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.zip) · [Cleanup tool](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe) · [Manual(en)](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-manual-0.76.10-en.pdf) · [Manual(ko)](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-manual-0.76.10-ko.pdf)
 
 # Jamotong (자모통)
 
@@ -26,9 +26,9 @@ TSF(Text Services Framework) 텍스트 서비스입니다. Windows 에서 한글
 
 | | 최신 릴리스 (클릭 = 바로 다운로드) |
 |---|---|
-| **자모통 설치 패키지 (권장)** | **[jamotong-0.76.9.msi](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.9/jamotong-0.76.9.msi)** — 두 번 눌러 설치(영어·한국어, 폴더 선택). **파일 하나**: 구성 요소 페이지에서 중국어 간체·번체·일본어를 체크하면 함께 설치됩니다(셋 다 약 21MB). 제거는 "설치된 앱"에서 |
-| 자모통 zip (설치기 없음) | [jamotong-0.76.9.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.9/jamotong-0.76.9.zip) — 같은 파일만 담았습니다. 손으로 두고 등록합니다([설치와 제거](https://rubidus-api.github.io/jamotong_ime/ko/manual/manual-01-install.html) 참고) |
-| 정리 도구 | [jamotong-cleanup-0.76.9.exe](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.9/jamotong-cleanup-0.76.9.exe) — 이 PC 에서 자모통의 **모든 판**을 지웁니다: 설치본, 예전 언어 팩, 설치기 없이 한 등록(zip), 옛 IMM32 입력기와 그것들이 남긴 것. 내 설정은 칸을 체크할 때만. zip 을 푼 폴더에서는 `jamotong*` 파일을 지우고, README·LICENSE 같은 흔한 이름은 폴더 이름이 `Jamotong` 또는 `jamotong-<판>` 이고 그 안에 프로그램이 있을 때만 지웁니다(`jamotong_ime` 같은 소스 폴더 등은 그대로 두고 기록합니다). 실행 → 관리자 확인 → 모두 지우기; 재부팅하라고 하면 재부팅한 뒤 다시 실행하세요 |
+| **자모통 설치 패키지 (권장)** | **[jamotong-0.76.10.msi](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.msi)** — 두 번 눌러 설치(영어·한국어, 폴더 선택). **파일 하나**: 구성 요소 페이지에서 중국어 간체·번체·일본어를 체크하면 함께 설치됩니다(셋 다 약 21MB). 제거는 "설치된 앱"에서 |
+| 자모통 zip (설치기 없음) | [jamotong-0.76.10.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.zip) — 같은 파일만 담았습니다. 손으로 두고 등록합니다([설치와 제거](https://rubidus-api.github.io/jamotong_ime/ko/manual/manual-01-install.html) 참고) |
+| 정리 도구 | [jamotong-cleanup-0.76.10.exe](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe) — 이 PC 에서 자모통의 **모든 판**을 지웁니다: 설치본, 예전 언어 팩, 설치기 없이 한 등록(zip), 옛 IMM32 입력기와 그것들이 남긴 것. 내 설정은 칸을 체크할 때만. zip 을 푼 폴더에서는 `jamotong*` 파일을 지우고, README·LICENSE 같은 흔한 이름은 폴더 이름이 `Jamotong` 또는 `jamotong-<판>` 이고 그 안에 프로그램이 있을 때만 지웁니다(`jamotong_ime` 같은 소스 폴더 등은 그대로 두고 기록합니다). 실행 → 관리자 확인 → 모두 지우기; 재부팅하라고 하면 재부팅한 뒤 다시 실행하세요 |
 | 입력기 목록 복구 도구 | [jamotong-ime-list-repair-0.18.0.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.18.0/jamotong-ime-list-repair-0.18.0.zip) — Win+Space 에 설치 안 한 IME 가 잔뜩 보일 때 (README 동봉) |
 
 전체 버전 목록·릴리스 노트: [Releases](https://github.com/rubidus-api/jamotong_ime/releases)

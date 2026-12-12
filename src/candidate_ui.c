@@ -177,9 +177,9 @@ static void CandNote(int i, wchar_t *buf, int cap) {
     if (!cp) return;
     if (cp <= 0xFFFF) {
         const wchar_t *hunum = HunumDict_Find((wchar_t)cp);
-        if (hunum) { swprintf(buf, cap, L"%s  U+%04X", hunum, cp); return; }
+        if (hunum) { swprintf(buf, cap, L"%ls  U+%04X", hunum, cp); return; }
         wchar_t rd = HanjaDict_ReadingOf((wchar_t)cp);
-        if (rd) { swprintf(buf, cap, L"%c  U+%04X", rd, cp); return; }
+        if (rd) { swprintf(buf, cap, L"%lc  U+%04X", rd, cp); return; }
     }
     swprintf(buf, cap, L"U+%04X", cp);
 }

@@ -1250,6 +1250,13 @@ There is no single boundary-key resend that is guaranteed for every host.
   target **narrow (char) buffers** unless prefixed with `l`. Only MSVCRT treats them as
   wide (an MS quirk), so it happens to work on Windows — write `%l[`/`%lc`/`%ls`
   explicitly (identical behavior on both CRTs, and portable).
+- **wide-printf has the same trap, and the build flags decide it**: `swprintf(buf, n, L"%s", wstr)`
+  works only while MinGW uses the Microsoft printf. With `-std=c2x` (strict ANSI) MinGW-w64 turns on
+  its own C-standard printf (`__USE_MINGW_ANSI_STDIO=1`; check with `gcc -std=c2x -E -dM`), where
+  `%s`/`%c` in a wide format read a **char** argument. The wide string is then printed one byte per
+  letter: Jamotong 0.76.8-0.76.9 showed 찰 (U+CC30) as `0Ì` in the candidate list, and a registry key
+  built with `L"CLSID\\%s"` gets a garbage name. Write `%ls`/`%lc` for `wchar_t` and `%hs` for `char`:
+  they mean the same in both printf families.
 - **Invalid UTF-8 in text files is silent by default**: `_wfopen(..., L"r, ccs=UTF-8")`
   does not fail on a bad byte. On Windows 11 with the UCRT (MinGW-w64 UCRT build, observed
   2026-09-22) the bad byte comes back from `fgetws` as U+FFFD with no error; other C runtimes
@@ -2435,8 +2442,8 @@ has been ported to the product. Sequential Hangul FSM output now takes one of tw
 3. **One new flush rule** — while an inline composition is active, a flush (space,
    non-jamo key, app shortcut, hanja key, layout rotation) means **finalize, not
    re-insert**. The composed text is already in the document; inserting the flush result
-   again duplicates it. For the same reason Esc cancels via `SetText("")` then end, and a
-   focus change ends the composition keeping its text (the MS IME convention).
+   again duplicates it. Esc goes through the same finalize and then passes Esc to the app (since
+   0.76.10; before that it cancelled with `SetText("")`), and a focus change ends the composition keeping its text.
 4. **External-termination sink** — `OnCompositionTerminated` matches our composition by
    pointer identity, forgets it, resets the FSM, and counts a demotion demerit when the
    composition had never survived an update. Failures and terminations are never hidden.
@@ -2895,8 +2902,9 @@ injected input can invalidate the inference. Keep focus/deactivation reset paths
 unexpected transitions, and validate this heuristic in each host; do not promote it to a
 universal repeat detector or blindly substitute another global key-state API.
 
-- Plus two escape hatches, both routed through one reset function (§13.7): **Esc cancels the
-  composition** (MS-IME convention; sequential *and* moa-chigi), and **Backspace clears a
+- Plus two escape hatches, both routed through one reset function (§13.7): **Esc** (first a cancel;
+  since 0.76.10 it finishes the syllable and passes Esc to the app, as Microsoft IME does - measured 2026-12-12, Microsoft IME
+  finishes rather than cancels; only moa-chigi keys still held are cancelled), and **Backspace clears a
   moa-chigi composition** (the old gate tested `fsm.state`, which moa-chigi never sets).
 
 ### 13.6 Keep the original on cancel — commit *then* replace (replace-capable hosts only)
