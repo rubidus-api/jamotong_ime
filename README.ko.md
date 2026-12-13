@@ -2,6 +2,19 @@
 
 # Jamotong (자모통)
 
+> [!IMPORTANT]
+> **아카이브 및 리브랜딩 안내 — [RubraKey (루브라키)](https://github.com/rubidus-api/rubrakey)로 이동했습니다**
+>
+> 자모통(Jamotong)은 v0.76.10을 마지막으로 루브라(Rubra) 시리즈인 **루브라키(RubraKey)**로 리브랜딩되었으며, 이 저장소는 아카이브(읽기 전용) 처리됩니다.
+> 이후의 모든 개발, 새 릴리스, 문서, 이슈 제보는 **루브라키(RubraKey)**에서 계속됩니다.
+>
+> - **루브라키 홈페이지**: https://rubidus-api.github.io/rubrakey/
+> - **루브라키 GitHub**: https://github.com/rubidus-api/rubrakey
+> - **최신 릴리스 다운로드**: https://github.com/rubidus-api/rubrakey/releases
+> - **기존 자모통 완전 자동 삭제 도구 (v0.76.10)**: [홈페이지 직접 다운로드](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe) · [GitHub 릴리스](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)
+>
+> 루브라키는 Windows 등록과 설정 경로(`%APPDATA%\RubraKey`)가 자모통과 독립적으로 분리되어 있습니다. 기존 자모통 사용자는 "설치된 앱"이나 아래 정리 도구로 자모통을 제거한 뒤 루브라키로 옮겨 가시기 바랍니다.
+
 **순수 C23 + WinAPI 로 만든 Windows 10·11 용 한글 입력기(IME)** — 프레임워크도 외부 라이브러리도 없는
 TSF(Text Services Framework) 텍스트 서비스입니다. Windows 에서 한글을 치면서 작고, 인터넷 없이 돌고,
 자판을 텍스트 파일로 직접 만들 수 있는 입력기를 찾는 분을 위한 것입니다.
@@ -23,6 +36,8 @@ TSF(Text Services Framework) 텍스트 서비스입니다. Windows 에서 한글
 - MIT 라이선스이고, 구현 과정 전체가 공개 매뉴얼(`winapi-c-ime-manual.ko.md`)로 남아 있습니다.
 
 ## 다운로드
+
+> 새 설치와 업데이트는 **[루브라키(RubraKey) 릴리스](https://github.com/rubidus-api/rubrakey/releases)**에서 받으시기 바랍니다. 아래 표는 아카이브된 자모통의 마지막 판(v0.76.10)입니다.
 
 | | 최신 릴리스 (클릭 = 바로 다운로드) |
 |---|---|
@@ -89,7 +104,7 @@ MSI 를 두 번 누르면 관리자 권한을 한 번 묻고(입력기는 기계
 
 ## 상태
 
-- 릴리스되어 매일 쓰고 있습니다. 모든 판은 [Releases](https://github.com/rubidus-api/jamotong_ime/releases)와
+- **v0.76.10 으로 아카이브되었습니다.** 이후 개발은 **[RubraKey (루브라키)](https://github.com/rubidus-api/rubrakey)**에서 이어집니다. 자모통의 모든 판은 [Releases](https://github.com/rubidus-api/jamotong_ime/releases)와
   [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 - Windows 11(x64)의 메모장, Edge, AkelPad, Notepad++, PuTTY, 콘솔, 카카오톡, WinForms 입력칸, 설정, 작업 표시줄
   검색에서 확인했습니다. 크롬은 Edge 와 같은 엔진을 쓰며 따로 시험하지 않았습니다.

@@ -2,6 +2,19 @@
 
 # Jamotong (자모통)
 
+> [!IMPORTANT]
+> **Archived & Rebranded to [RubraKey](https://github.com/rubidus-api/rubrakey)**
+>
+> Jamotong has been rebranded as **RubraKey** (part of the Rubra series) after v0.76.10, and this repository is archived (read-only).
+> All ongoing development, new releases, documentation, and issue tracking have moved to **RubraKey**:
+>
+> - **Homepage**: https://rubidus-api.github.io/rubrakey/
+> - **GitHub Repository**: https://github.com/rubidus-api/rubrakey
+> - **Latest Releases**: https://github.com/rubidus-api/rubrakey/releases
+> - **Jamotong Complete Removal Tool (v0.76.10)**: [Homepage direct download](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe) · [GitHub Releases](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)
+>
+> RubraKey uses an independent Windows registration and settings folder (`%APPDATA%\RubraKey`). Existing Jamotong users should uninstall Jamotong (via Installed apps or the cleanup tool below) and switch to RubraKey.
+
 **A Korean (Hangul) input method for Windows 10 and 11 in pure C23 + WinAPI** — a TSF (Text
 Services Framework) text service with no frameworks and no external libraries, for anyone who types
 Korean on Windows and wants a small, offline IME whose keyboard layouts are plain text files.
@@ -29,6 +42,8 @@ Korean on Windows and wants a small, offline IME whose keyboard layouts are plai
   (`winapi-c-ime-manual.md`).
 
 ## Download
+
+> For new installs and updates, download from **[RubraKey Releases](https://github.com/rubidus-api/rubrakey/releases)**. The table below is the final archived Jamotong v0.76.10 release.
 
 | | Latest release (direct download) |
 |---|---|
@@ -105,7 +120,7 @@ proved far harder than expected. The goal is still in progress. The longer story
 
 ## Status
 
-- Released and in daily use; every version is listed under [Releases](https://github.com/rubidus-api/jamotong_ime/releases)
+- **Archived at v0.76.10**; active development continues at **[RubraKey](https://github.com/rubidus-api/rubrakey)**. Every Jamotong version is listed under [Releases](https://github.com/rubidus-api/jamotong_ime/releases)
   and in [CHANGELOG.md](CHANGELOG.md).
 - Checked on Windows 11 (x64) in Notepad, Edge, AkelPad, Notepad++, PuTTY, the console, KakaoTalk, WinForms
   text boxes, Settings and the taskbar search. Chrome uses the same engine as Edge and was not run separately.
