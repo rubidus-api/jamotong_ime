@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Custom keyboard layouts (.jmt) — Jamotong Manual</title><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+:root { color-scheme: light dark; --bg:#fafaf8; --bg2:#f2f2f0; --bg3:#e6e6e3; --fg:#141414; --muted:#555555; --line:#c9c9c9; --line-strong:#8a8a8a; --accent:#1a4f8a; --accent-fg:#ffffff; --accent2:#96530f; --honey:#f2b04a; --honey-fg:#2b1d00; --honey-text:#855400; --honey-soft:#fbebc6; --danger:#9b1b30; --ok:#1d6e37; --warn:#855400; --select:#d4dde8;
+  --rule:var(--line); --box-bg:var(--bg2); --code-bg:var(--bg2); --box-rule:var(--line); --link:var(--accent);
+  --tok-c:#3f5b4a; --tok-k:#123c87; --tok-t:#0f5b63; --tok-s:#7a3b0a;
+  --tok-n:#8a2222; --tok-p:#6b2d8a; --tok-x:#555555; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#121314; --bg2:#1c1e20; --bg3:#2a2c2f; --fg:#e8e8e8; --muted:#a6a6a6; --line:#3a3d40; --line-strong:#75787c; --accent:#8ab4e8; --accent-fg:#121314; --accent2:#d4883b; --honey:#f2b04a; --honey-fg:#121314; --honey-text:#f2b04a; --honey-soft:#3b311e; --danger:#f07a8c; --ok:#7bcb95; --warn:#f2b04a; --select:#2f3d52;
+    --tok-c:#9fbfa8; --tok-k:#9fc0f0; --tok-t:#7fcbd4; --tok-s:#e0b080;
+  --tok-n:#e79a9a; --tok-p:#c79ae0; --tok-x:#a6a6a6; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#121314; --bg2:#1c1e20; --bg3:#2a2c2f; --fg:#e8e8e8; --muted:#a6a6a6; --line:#3a3d40; --line-strong:#75787c; --accent:#8ab4e8; --accent-fg:#121314; --accent2:#d4883b; --honey:#f2b04a; --honey-fg:#121314; --honey-text:#f2b04a; --honey-soft:#3b311e; --danger:#f07a8c; --ok:#7bcb95; --warn:#f2b04a; --select:#2f3d52;
+  --tok-c:#9fbfa8; --tok-k:#9fc0f0; --tok-t:#7fcbd4; --tok-s:#e0b080;
+  --tok-n:#e79a9a; --tok-p:#c79ae0; --tok-x:#a6a6a6; }
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); line-height:1.75;
+       font-family:"Doc Serif","Noto Serif CJK KR","Noto Serif KR",Georgia,serif; }
+.here-head { display:flex; align-items:center; gap:.8rem; padding:.2rem 0 .5rem;
+  border-bottom:1px solid var(--rule,#ddd); margin-bottom:.5rem; }
+.here-head .sp { flex:1; }
+.here-all { margin-left:auto; font-size:.9rem; }
+.here-x { font:inherit; font-size:.9rem; cursor:pointer; background:none;
+  border:1px solid var(--line-strong); padding:.05rem .45rem;
+  color:inherit; }
+.here-body a, .tf-secs a { display:block; text-decoration:none; padding:.12rem 0;
+  line-height:1.45; }
+.here-body a:hover, .tf-secs a:hover { text-decoration:underline; }
+.here-body a.lv4, .tf-secs a.lv4 { padding-left:1.6rem; font-size:.94rem;
+  color:var(--muted,#555); }
+.tf-no { display:inline-block; min-width:3.2rem; color:var(--muted,#666);
+  font-variant-numeric:tabular-nums; }
+.toc-full .tf-ch { margin:.9rem 0 .15rem; font-weight:700; }
+.toc-full .tf-secs { margin:0 0 .5rem .2rem; border-left:2px solid var(--rule,#e2e2e2);
+  padding-left:.7rem; }
+.toc-full h4.toc-part { margin-top:1.8rem; }
+.toc a.toc-detail { font-weight:700; }
+@media print { .here-btn, .here-panel { display:none; } }
+.bar { position:sticky; top:0; z-index:20; display:flex; flex-wrap:nowrap; gap:.25rem; align-items:center;
+       min-height:44px; padding:0 clamp(.4rem,2vw,1.6rem); background:var(--bg2);
+       border-bottom:1px solid var(--line); font-size:.9rem;
+       font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.bar a { color:var(--fg); text-decoration:none; } .bar a:hover { text-decoration:none; }
+.bar .sp { display:none; }
+main { width:100%; padding:1.6rem clamp(.9rem,3vw,2.5rem) 5rem; }
+.wrap { width:100%; }
+main .wrap { max-width:960px; margin-inline:auto; }
+:root[data-measure="fit"] main .wrap { max-width:none; margin:0; }
+h1,h2,h3,h4 { font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; line-height:1.35;
+  padding-bottom:.18rem; border-bottom:1px solid var(--rule); }
+h1 { font-size:clamp(1.5rem,3.4vw,2.1rem); margin:.2rem 0 .9rem; }
+h2 { font-size:clamp(1.35rem,3vw,1.8rem); margin:0 0 .7rem; padding-bottom:.35rem;
+     border-bottom:2px solid var(--fg); }
+h3 { font-size:clamp(1.05rem,2.2vw,1.25rem); margin:1.5rem 0 .5rem;
+     padding-bottom:.22rem; border-bottom:1.5px solid var(--fg); }
+p { margin:.9rem 0; } a { color:var(--link); }
+main p { text-indent: 1em; }
+.cover p, .note p, .toc p, .float-caption, .metalist p, .memrow p,
+.colophon-meta p, li p, td p, th p, figure p, blockquote p,
+.demo-src p, .demo-out p, pre, pre p,
+.dev-label, p.dev-label { text-indent: 0; }
+.src-note { font-size: .86em; color: var(--muted, #666); }
+.src-note code { font-size: .95em; }
+sup.fnref { font-size: .72em; line-height: 0; vertical-align: super; }
+sup.fnref a { text-decoration: none; padding: 0 .1em; }
+sup.fnref a::before { content: "["; }
+sup.fnref a::after  { content: "]"; }
+.chapter-notes { margin: 3rem 0 1rem; padding-top: .9rem;
+                 border-top: 2px solid var(--rule, #333); }
+.chapter-notes h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+.chapter-notes ol { margin: 0; padding-left: 1.6em; }
+.chapter-notes li { font-size: .92em; margin: .35em 0; text-indent: 0; }
+.chapter-notes a.fnback { text-decoration: none; }
+.dev p { text-indent: 0; }
+.dev p + p { text-indent: 1em; }
+.dev p:has(> span.dev-label:first-child) { text-indent: 0; }
+.chapter-head p { text-indent: 0; }
+pre,code,kbd { font-family:"Doc Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace; }
+code { background:none; padding:0; font-size:.95em; }
+:not(pre) > code { overflow-wrap:break-word; }
+pre { background:none; border:1px solid var(--fg); border-radius:0;
+      padding:.95rem 1.05rem; overflow-x:auto; line-height:1.6; font-size:.95rem;
+      margin:1.2rem 0; }
+.tok-c { color:var(--tok-c); font-style:italic; }
+.tok-k { color:var(--tok-k); font-weight:700; }
+.tok-s { color:var(--tok-s); }
+.tok-n { color:var(--tok-n); }
+.tok-t { color:var(--tok-t); font-weight:700; }
+.tok-x { color:var(--tok-x); }
+.tok-p { color:var(--tok-p); }
+pre code { background:none; padding:0; }
+.tblwrap { overflow-x:auto; text-align:center; }
+.tblwrap > table { display:inline-table; width:auto; max-width:none; margin:1.1rem 0; }
+table { border-collapse:collapse; margin:1.1rem auto; font-size:.95rem;
+        width:auto; max-width:100%; border:2px solid var(--fg);
+        table-layout:auto; }
+th, td { white-space:normal; }
+th,td { border:1px solid var(--rule); padding:.42rem .6rem; text-align:left; vertical-align:top; }
+th { background:rgba(128,128,128,.16); font-weight:700;
+     border-bottom:2px solid var(--fg);
+     font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+table tr:first-child th, table tr:first-child td { border-bottom:1px solid var(--fg); }
+ul,ol { padding-left:1.4rem; } li { margin:.3rem 0; }
+.float-list { list-style:none; padding-left:0; }
+.float-list li { margin:.12rem 0; }
+.memrow { overflow-x:auto; text-align:center; margin:1.1rem 0 .2rem; }
+.memrow table.mem { display:inline-table; border-collapse:collapse;
+  border:none; margin:0; width:auto; }
+.memrow td.cell { border:1px solid var(--fg); padding:.3rem .5rem;
+  font-family:"Doc Mono","D2Coding",ui-monospace,monospace; font-size:.9rem;
+  text-align:center; background:none; }
+.memrow td.cell.hi { border-width:2px; }
+.memrow td.addr { border:none; padding:.15rem .5rem 0; text-align:center;
+  font-family:"Doc Mono","D2Coding",ui-monospace,monospace; font-size:.82rem;
+  color:var(--muted); }
+.demo { border:1px solid var(--fg); margin:1.15rem 0; }
+.demo > .demo-head { margin:0; padding:.5rem .9rem; text-indent:0;
+  border-bottom:1px solid var(--fg); font-weight:700; font-size:.92rem; }
+.demo-src > .demo-head { font-family:"Doc Mono","D2Coding",ui-monospace,monospace; }
+.demo-in > .demo-head, .demo-out > .demo-head {
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.demo > .demo-body { padding:0; }
+.demo > .demo-body pre { border:none; border-radius:0; margin:0;
+  padding:.6rem .9rem; }
+.dev { margin:1.15rem 0; padding:0; background:none; border:none; border-radius:0; }
+.dev > .dev-label { border-left:4px solid var(--fg);
+  padding:.1rem .8rem .25rem .8rem; margin:0 0 .34rem; }
+.dev > .dev-body { border-left:2px solid var(--box-rule);
+  padding:.35rem .8rem .35rem .8rem; margin:0; }
+.dev > .dev-body > *:first-child { margin-top:0; }
+.dev > .dev-body > *:last-child { margin-bottom:0; }
+.float-caption { text-align:center; font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif;
+  font-size:.92rem; color:var(--muted); margin:.35rem 0 1.2rem; }
+figure { margin:1.2rem 0; }
+figure.tbl table { margin-bottom:.2rem; }
+figure.tbl { text-align:center; }
+.dev > p:first-child { margin-top:0; } .dev > p:last-child { margin-bottom:0; }
+.dev-label { font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+             font-size:.92rem; color:var(--muted); margin-bottom:.4rem; }
+.dev.open { border:none; border-radius:0; background:none;
+  padding:0; margin:.75rem 0; }
+.dev.open > .dev-label { margin:0 0 .34rem; padding:.1rem .8rem .25rem .8rem;
+  text-indent:0; border-left:4px solid var(--fg);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  font-size:.98rem; color:var(--fg); text-transform:none; letter-spacing:0; }
+.dev.open > .open-body { margin:0; padding:.35rem .8rem;
+  border-left:2px solid var(--box-rule); }
+.dev.open > .open-body > *:first-child { margin-top:0; }
+.dev.open > .open-body > *:last-child { margin-bottom:0; }
+.dev.open > .open-body > * { margin:.4rem 0; }
+.dev.open > .open-body > *:first-child { margin-top:0; }
+.dev.open > .open-body > *:last-child { margin-bottom:0; }
+.dev.open .open-body > ol.qlist { margin:0; padding-left:1.35rem; }
+.dev.open ol.qlist li { margin:.18rem 0; padding-left:.15rem; }
+.dev.open ol.qlist li::marker { color:var(--muted); font-weight:700; }
+.dev.open .qa-a { border:none; border-left:2px solid var(--box-rule);
+  padding:.06rem 0 .06rem .7rem; margin:.32rem 0 0; }
+.prereq .dev-label, .deepqa .dev-label, .why .dev-label,
+.organizer .dev-label, .questions .dev-label {
+  text-transform:none; letter-spacing:0; font-size:1.12rem; font-weight:700;
+  color:var(--fg); margin-bottom:.45rem; }
+.deepqa .qa-a { border-left:2px solid var(--muted); padding-left:.75rem; }
+.qa-box { border:none; margin:1.15rem 0; }
+.qa-box .dev { margin:0; border:none; border-radius:0; padding:0; background:none; }
+.qa-box .qa-q { border-left:4px solid var(--fg);
+  padding:.1rem .8rem .25rem .8rem; margin:0; }
+.qa-box .qa-a { border:none; border-left:2px solid var(--box-rule);
+  padding:.35rem .8rem; margin:.34rem 0 0; }
+.qa-box .qa-q > p, .qa-box .qa-a > p { margin:0; }
+.dev.recap { border:none; background:none; padding:0; margin:1.15rem 0; }
+.dev.recap > .dev-label { margin:0 0 .34rem; padding:.1rem .8rem .25rem .8rem;
+  text-indent:0; border-left:4px solid var(--fg);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  font-size:.95rem; color:var(--fg); }
+.dev.recap > .dev-body > p, .dev.recap > .dev-body > div:not(.demo),
+.dev.recap > .dev-body > figure { margin:.3rem 0; padding:0; }
+.dev > .dev-body > .demo { margin:.7rem 0; }
+.deepqa .qa-a { border-left:2px solid var(--muted); padding-left:.75rem; }
+.qa-q .dev-label, .qa-a .dev-label, .deepqa .qa-a .dev-label {
+  display:inline; margin-bottom:0; }
+.qa-q .dev-label + p, .qa-a .dev-label + p { display:inline; }
+.qa-q .dev-label, .qa-q .dev-label + p {
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  color:var(--fg); font-size:1rem; }
+.qa-a .dev-label { color:var(--muted); }
+.qa-a .dev-label + p { font-family:inherit; font-weight:400; }
+span.dev-label { display:inline; font-size:1rem; margin:0; }
+.dev.misconception, .dev.realcase, .dev.antipattern, .dev.mathbox,
+.dev.platform, .dev.recap {
+  border:none; border-radius:0; background:none; padding:0; margin:1.15rem 0; }
+.dev.misconception > .dev-label, .dev.realcase > .dev-label,
+.dev.antipattern > .dev-label, .dev.mathbox > .dev-label,
+.dev.platform > .dev-label, .dev.recap > .dev-label {
+  margin:0 0 .34rem; padding:.1rem .8rem .25rem .8rem; text-indent:0;
+  border-left:4px solid var(--fg);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-weight:700;
+  font-size:.95rem; color:var(--fg); }
+.dev > .dev-body > p, .dev > .dev-body > div:not(.demo),
+.dev > .dev-body > figure, .dev > .open-body > p {
+  margin:.35rem 0; padding:0; }
+.bar .menu-btn { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+  min-width:38px; min-height:38px; padding:0; font:inherit; font-size:1.25rem; line-height:1;
+  color:var(--fg); background:none; border:0; cursor:pointer; text-decoration:none; }
+.bar .back, .bar .bar-nav .nb { flex:0 0 auto; display:inline-flex; align-items:center; gap:.3em;
+  min-height:32px; padding:0 .65rem; border:1px solid var(--line); background:var(--bg);
+  color:var(--fg); font-weight:600; white-space:nowrap; text-decoration:none; }
+.bar .menu-btn[aria-expanded="true"] { background:var(--bg3); }
+.bar .place { flex:1 1 auto; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  padding:0 .35rem; }
+.bar .place strong a { color:var(--honey-text); }
+.bar .place .cur { color:var(--fg); }
+.bar .bar-nav { flex:0 0 auto; display:flex; gap:.3rem; align-items:center; white-space:nowrap; }
+.bar .bar-nav .off { color:var(--muted); border-color:var(--line); opacity:.45; }
+.bar .back:hover, .bar .menu-btn:hover, .bar .bar-nav a.nb:hover, .bar .place a:hover { background:var(--bg3); }
+.dev p, .dev div, .dev ul, .dev ol, .qa-box p, .qa-box div {
+  margin-top:.4rem; margin-bottom:.4rem; }
+.dev > *:first-child, .qa-box .dev > *:first-child { margin-top:0; }
+.dev > *:last-child, .qa-box .dev > *:last-child { margin-bottom:0; }
+.dev ul, .dev ol { padding-left:1.3rem; }
+.dev li { margin:.15rem 0; }
+.dev.antipattern > .dev-label { border-left-style:solid; }
+.dev.mathbox { font-size:.95rem; }
+.note { border:1px solid var(--rule); background:none; padding:.65rem .9rem;
+        margin:0 0 1.6rem; font-size:.9rem; }
+.cover { text-align:center; margin:1.4rem 0 2rem; padding-bottom:1.2rem; }
+.cover h1 { font-size:clamp(1.9rem,5vw,2.9rem); margin:0; letter-spacing:.01em;
+            padding-bottom:0; border-bottom:none; }
+.cover p { margin:.45rem 0; }
+.cover-sub { font-size:clamp(1rem,2.2vw,1.2rem); color:var(--fg); }
+.badge { display:inline-block; margin-top:.5rem; padding:.16rem .6rem;
+         border:1px solid var(--fg); font-size:.8rem; font-weight:700;
+         font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.cover-meta { color:var(--muted); font-size:.9rem;
+              font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.cover-author { margin-top:1.1rem; font-size:1.05rem; }
+.cover-links { font-size:.87rem; }
+.cover-links a { margin:0 .6rem; }
+.cover-blurb { max-width:44rem; margin:1.7rem auto 0; font-size:.95rem; color:var(--muted); }
+.cover-blurb p { margin:.5rem 0; }
+.metalist { display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1.2rem;
+  margin:.6rem 0 1rem; }
+.metalist dt { color:var(--muted); font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif;
+  font-size:.92rem; }
+.metalist dd { margin:0; }
+.colophon-meta { display:grid; grid-template-columns:max-content 1fr; gap:.35rem 1.2rem;
+                 margin:1.2rem 0 1.8rem; font-size:.93rem; }
+.colophon-meta dt { color:var(--muted);
+                    font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-size:.88rem; }
+.colophon-meta dd { margin:0; }
+.colophon { font-size:.93rem; }
+.colophon > div { margin:.9rem 0; padding-left:.9rem; border-left:1px solid var(--rule); }
+figure.fig { margin:1.6rem 0; text-align:center; }
+figure.fig img { max-width:100%; height:auto; }
+figure.fig figcaption { margin-top:.5rem; font-size:.92rem; color:var(--muted); }
+@media (prefers-color-scheme: dark) { figure.fig img { filter:invert(1) hue-rotate(180deg); } }
+:root[data-theme="dark"] figure.fig img { filter:invert(1) hue-rotate(180deg); }
+:root[data-theme="light"] figure.fig img { filter:none; }
+.toc { columns:24rem; column-gap:2.4rem; }
+.toc-part { break-inside:avoid; margin:1.1rem 0 .3rem; font-size:.95rem; letter-spacing:.02em;
+            font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.toc > .toc-part:first-child, .toc > .toc-keep:first-child > .toc-part, .toc-full > .toc-part:first-child { margin-top:0; }
+.toc-front { margin-bottom:.4rem; }
+.toc-group { padding-left:.85rem; }
+.toc-keep, .toc a { break-inside:avoid; }
+.toc a { display:block; padding:.28rem 0; text-decoration:none; }
+.toc a:hover { text-decoration:underline; }
+.nav { display:flex; gap:1rem; align-items:center; margin-top:3rem; padding-top:1rem;
+       border-top:1px solid var(--rule); font-size:.9rem;
+       font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; }
+.nav .sp { flex:1 1 auto; }
+code.style-name { font-family:"Doc Mono","D2Coding",ui-monospace,monospace;
+  font-size:.72em; color:var(--muted); background:var(--rule);
+  padding:.05em .35em; border-radius:3px; white-space:nowrap;
+  font-weight:400; letter-spacing:0; }
+.dev.open > .dev-label { padding-top:.42rem; padding-bottom:.42rem; }
+.dev.open > .open-body { padding-top:.4rem; padding-bottom:.4rem; }
+.dev.open > .open-body > p { margin:.6rem 0; }
+.dev > .dev-body { padding-top:.5rem; padding-bottom:.5rem; }
+.dev > .dev-body > p, .dev > .dev-body > div:not(.demo),
+.dev > .dev-body > figure { margin:.55rem 0; }
+main { line-height:1.85; }
+p { margin:1.15rem 0; }
+h2 { margin-top:2.4rem; }
+h3 { margin-top:2rem; }
+li { margin:.3rem 0; }
+h1, h2, h3, h4 { border-bottom-color:var(--box-rule) !important; }
+.toc { line-height:1.45; }
+.toc a { padding:.16rem 0; }
+.toc-part { margin:.85rem 0 .2rem; }
+.metalist { line-height:1.45; gap:.2rem 1.2rem; }
+.metalist dt, .metalist dd { margin:0; }
+.demo { border-color:var(--box-rule); }
+.demo > .demo-head { border-bottom-color:var(--box-rule); }
+.dev > .dev-label,
+.dev.open > .dev-label,
+.qa-box .qa-q,
+.dev.misconception > .dev-label, .dev.realcase > .dev-label,
+.dev.antipattern > .dev-label, .dev.mathbox > .dev-label,
+.dev.platform > .dev-label, .dev.recap > .dev-label {
+  border-left-color:var(--box-rule); }
+.dev > .dev-body,
+.dev > .open-body,
+.dev.open .qa-a,
+.qa-box .qa-a,
+.deepqa .qa-a { border-left-color:var(--box-rule); }
+.dev, .dev *, .qa-box, .qa-box *, .demo, .demo *,
+h1, h2, h3, h4, .colophon > div {
+  border-color:var(--box-rule); }
+.tbl table, .tbl th, .tbl td { border-color:initial; }
+.dev.open > .open-body,
+.dev.open > .qa-a,
+.dev.open .qa-a,
+.dev.deepqa .qa-a,
+.qa-box > .qa-a,
+.qa-box > .qa-q { border-left-color:var(--box-rule); }
+.bar .bar-toc { font-size:1.15em; line-height:1; text-decoration:none; }
+.dev, .dev-body, .open-body, .qa-box, .qa-q, .qa-a, .dev-label,
+.toc-full, .toc-full .tf-secs { line-height:inherit; font-size:1rem; }
+.dev > .dev-body > p, .dev > .open-body > p,
+.qa-box .qa-q > p, .qa-box .qa-a > p { margin:1.15rem 0; }
+.dev > .dev-body > *:first-child, .dev > .open-body > *:first-child,
+.qa-box .qa-q > p:first-child, .qa-box .qa-a > p:first-child { margin-top:0; }
+.dev > .dev-body > *:last-child, .dev > .open-body > *:last-child,
+.qa-box .qa-q > p:last-child, .qa-box .qa-a > p:last-child { margin-bottom:0; }
+.dev > .dev-label, .dev.open > .dev-label { font-size:.98rem; line-height:1.4; }
+h1,h2,h3,h4 { padding-bottom:.34rem; }
+h1 { margin:.2rem 0 1.3rem; }
+h2 { padding-bottom:.42rem; margin-bottom:1.15rem; }
+h3 { padding-bottom:.36rem; margin-bottom:.95rem; }
+.dev.open > .open-body > * { margin:.3rem 0; }
+.dev.open > .open-body > p { margin:.5rem 0; }
+.dev.open > .open-body > div { margin:.15rem 0; }
+.dev.open ul, .dev.open ol { margin:.3rem 0; }
+.dev.open li, .dev.open ol.qlist li { margin:0; }
+.dev.open > .open-body > *:first-child { margin-top:0; }
+.dev.open > .open-body > *:last-child { margin-bottom:0; }
+.dev.open .qa-a > p { margin:.35rem 0; }
+.dev, .dev *, .qa-box, .qa-box *, .demo, .demo *,
+h1, h2, h3, h4, .colophon > div { border-color:var(--box-rule); }
+.tbl table, .tbl th, .tbl td { border-color:initial; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline:2px solid var(--accent2); outline-offset:2px; }
+:target, h1, h2, h3, h4, [id] { scroll-margin-top:4.2rem; }
+.skip { position:absolute; left:-9999px; top:0; z-index:30;
+        background:var(--bg); color:var(--fg); border:1px solid var(--fg);
+        padding:.5rem .8rem; font-size:.9rem; text-decoration:none; }
+.skip:focus { left:.5rem; top:.5rem; }
+.here-panel { position:fixed; top:46px; left:clamp(.2rem,1vw,1rem); z-index:19;
+  width:min(32rem, calc(100vw - .4rem)); max-height:calc(100vh - 54px); overflow:auto;
+  padding:.7rem .9rem .9rem; border:1px solid var(--line); --k:var(--line-strong);
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; font-size:.9rem; line-height:1.4;
+  background:
+    linear-gradient(var(--k),var(--k)) left top / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) left top / 3px 8px no-repeat,
+    linear-gradient(var(--k),var(--k)) right top / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) right top / 3px 8px no-repeat,
+    linear-gradient(var(--k),var(--k)) left bottom / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) left bottom / 3px 8px no-repeat,
+    linear-gradient(var(--k),var(--k)) right bottom / 8px 3px no-repeat,
+    linear-gradient(var(--k),var(--k)) right bottom / 3px 8px no-repeat,
+    color-mix(in srgb, var(--bg) 97%, transparent); }
+.here-panel .tools { display:flex; flex-wrap:wrap; gap:.3rem .4rem; align-items:center;
+  margin-bottom:.6rem; }
+.tool, .segb { font:inherit; font-size:.88rem; color:var(--fg); background:none;
+  border:1px solid var(--line-strong); padding:0 .6rem; min-height:30px;
+  display:inline-flex; align-items:center; text-decoration:none; cursor:pointer; white-space:nowrap; }
+.tool:hover, .segb:hover, .nav a:hover, .here-panel .here-body a:hover { background:var(--bg3); }
+.segb[aria-pressed="true"] { background:var(--select); border-color:var(--accent); font-weight:700; }
+.tool, .segb, .bar a, .bar button, .nav a, .here-panel a { transition:background-color .08s; }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+main a { text-decoration:underline; text-decoration-color:var(--box-rule);
+  text-underline-offset:2px; }
+main a:hover { background:var(--box-bg); text-decoration-color:var(--link); }
+main .toc a, main .toc-full a, main .here-body a { text-decoration:none; }
+main .toc a:hover, main .toc-full a:hover { background:var(--box-bg); text-decoration:underline; }
+.setbox { margin:0 0 .6rem; }
+.setrow { display:flex; flex-wrap:wrap; gap:.4rem .5rem; align-items:center; margin:.35rem 0; }
+.setlbl { min-width:4.2rem; font-size:.82rem; font-weight:700; }
+.seg { display:inline-flex; flex-wrap:wrap; gap:.25rem; }
+.col { display:inline-flex; align-items:center; gap:.3rem; }
+.col input[type=color] { width:2rem; height:1.4rem; padding:0; border:1px solid var(--line-strong);
+  background:none; cursor:pointer; }
+.setnote { margin:.5rem 0 0; font-size:.82rem; }
+.here-panel .ver { font-size:.82rem; color:var(--muted); padding:.2rem .45rem .2rem 0;
+  font-family:"Doc Sans","Noto Sans CJK KR",system-ui,sans-serif; white-space:nowrap; }
+.demo pre, .demo pre code {
+  white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; }
+.demo > .demo-body { overflow-x:visible; }
+.plink {
+  margin-left: .4em; font-weight: 400; text-decoration: none;
+  color: var(--muted, #888); opacity: 0;
+}
+h3:hover > .plink, h4:hover > .plink,
+h3 > .plink:focus, h4 > .plink:focus { opacity: 1; }
+@media (hover: none) { .plink { opacity: .45; } }
+.searchbox { margin:.6em 0 0; }
+.searchbox input[type=search] {
+  width: 100%; padding: .45em .6em; font: inherit;
+  border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--fg);
+}
+.search-hint { color: var(--muted, #777); font-size: .85em; margin:.3em 0 0; }
+.search-results { list-style: none; padding: 0; margin: .5em 0 0; }
+.search-results li { margin: .15em 0; }
+.search-results .where { color: var(--muted, #777); font-size: .85em; margin-left: .4em; }
+@media (max-width: 900px), (orientation: portrait) {
+  :root:not([data-layout="desktop"]) .bar .place .cur { display:none; }
+  :root:not([data-layout="desktop"]) .bar .back,
+  :root:not([data-layout="desktop"]) .bar .bar-nav .nb { min-height:40px; padding:0 .5rem; }
+}
+@media (max-width: 480px) {
+  :root:not([data-layout="desktop"]) .bar .bar-nav .prev .lbl,
+  :root:not([data-layout="desktop"]) .bar .bar-nav .next .lbl { display:none; }
+  :root:not([data-layout="desktop"]) .bar .bar-nav .nb { min-width:44px; justify-content:center; }
+  :root:not([data-layout="desktop"]) .bar { gap:.2rem; }
+}
+:root[data-layout="mobile"] .bar .place .cur { display:none; }
+:root[data-layout="mobile"] .bar .back, :root[data-layout="mobile"] .bar .bar-nav .nb { min-height:40px; padding:0 .5rem; }
+:root[data-layout="mobile"] main .wrap { max-width:34rem; }
+@media (pointer: coarse), (max-width: 900px) {
+  .bar .menu-btn { min-width:44px; min-height:44px; }
+  .tool, .segb { min-height:38px; }
+}
+@media print { .bar, .here-panel { display:none; } }
+
+body { font-family:"Doc Serif","Noto Serif",Georgia,serif; }
+h1,h2,h3,h4,.bar,.dev-label,.toc-part,.cover-meta,.badge,
+.colophon-meta dt { font-family:"Doc Sans","Noto Sans",system-ui,sans-serif; }
+pre,code,kbd { font-family:"Doc Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace; }
+</style>
+<script>(function(){try{var L=localStorage,o='jamotong-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button><a class="back" href="index.html" title="Back">← <span class="lbl">Back</span></a><span class="place"><strong><a href="index.html">Jamotong Manual</a></strong><span class="cur"> › ch. 3</span></span><span class="bar-nav"><a class="nb prev" href="manual-02-everyday-use.html">‹ <span class="lbl">Prev</span></a><a class="nb toc" href="index.html"><span class="lbl">TOC</span></a><span class="nb next off" aria-hidden="true"><span class="lbl">Next</span> ›</span></span></div><div id="here-panel" class="here-panel" hidden><div class="setbox" id="setbox"><div class="setrow"><span class="setlbl">Language</span><span class="seg"><a class="segb" href="../../ko/manual/manual-03-layouts.html">한국어</a></span></div><div class="setrow"><span class="setlbl">Text width</span><span class="seg" id="s-width"><button type="button" class="segb" data-width="960">960</button><button type="button" class="segb" data-width="fit">Fit the window</button></span></div><div class="setrow"><span class="setlbl">Layout</span><span class="seg" id="s-layout"><button type="button" class="segb" data-layout="auto">Auto</button><button type="button" class="segb" data-layout="desktop">PC</button><button type="button" class="segb" data-layout="mobile">Mobile</button></span></div><div class="setrow"><span class="setlbl">Theme</span><span class="seg"><button type="button" class="segb" data-theme="auto">System</button><button type="button" class="segb" data-theme="light">Light</button><button type="button" class="segb" data-theme="dark">Dark</button></span></div><div class="setrow"><span class="setlbl">Colours</span><label class="col"><span>Text</span><input type="color" id="s-fg"></label><label class="col"><span>Background</span><input type="color" id="s-bg"></label><label class="col"><span>Link</span><input type="color" id="s-link"></label></div><p class="setnote">Settings are kept in this browser only.</p></div><div class="tools"><span class="ver">v0.76.10</span><a class="tool" href="toc.html">▤ Detailed contents</a><a class="tool" href="https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-manual-0.76.10-en.pdf">⤓ PDF</a><a class="tool" href="https://github.com/rubidus-api/jamotong_ime" title="Jamotong on GitHub">Git</a><a class="tool" href="https://rubidus-api.github.io/" title="rubidus-api.github.io - every published project">⌂ All projects</a><a class="tool" href="https://github.com/rubidus-api" title="github.com/rubidus-api - every repository">≡ All repos</a></div><div class="here-head"><strong>In this chapter</strong></div><div class="here-body"><a class="lv3" href="#common-header"><span class="tf-no">3.1</span>Common header</a><a class="lv3" href="#deriving-a-layout--extends--include"><span class="tf-no">3.2</span>Deriving a layout — Extends / Include</a><a class="lv3" href="#shift-level-physical-keys-and-blocks-v2"><span class="tf-no">3.3</span>Shift level, physical keys and blocks (v2)</a><a class="lv3" href="#authoring-in-the-manager-jamotongexe"><span class="tf-no">3.4</span>Authoring in the manager (jamotong.exe)</a><a class="lv3" href="#command-line-tools"><span class="tf-no">3.5</span>Command-line tools</a><a class="lv3" href="#static-layouts-the-v4-grammar"><span class="tf-no">3.6</span>Static layouts (the v4 grammar)</a><a class="lv3" href="#hangul-layouts-the-v4-grammar"><span class="tf-no">3.7</span>Hangul layouts (the v4 grammar)</a><a class="lv3" href="#chord-layouts-the-v4-grammar"><span class="tf-no">3.8</span>Chord layouts (the v4 grammar)</a><a class="lv4" href="#actions-after-be"><span class="tf-no"></span>Actions (after be)</a><a class="lv4" href="#layers-and-macros"><span class="tf-no"></span>Layers and macros</a><a class="lv4" href="#tap-vs-hold"><span class="tf-no"></span>Tap vs. hold</a><a class="lv4" href="#complete-example"><span class="tf-no"></span>Complete example</a><a class="lv4" href="#sequence-input-v3"><span class="tf-no"></span>Sequence input (v3)</a></div></div>
+<main id="content"><div class="wrap">
+<h2>3 Custom keyboard layouts (.jmt)</h2><p>A <code>.jmt</code> file is a plain UTF-8 text file describing a keyboard layout. This chapter is the introduction; <a href="https://github.com/rubidus-api/jamotong_ime/blob/main/jmt-format.md"><code>jmt-format.md</code></a> is the complete reference (every directive, the dictionary format, the build commands and every message with its code). There are four kinds, selected by the <code>Type =</code> line:</p><figure class="tbl"><div class="tblwrap"><table><tr><th><code>Type</code></th><th>Purpose</th></tr><tr><td><code>static</code></td><td>1:1 character remap (Dvorak, Colemak, …)</td></tr><tr><td><code>hangul</code></td><td>Hangul automata layout (Sebeolsik-family, custom combination rules)</td></tr><tr><td><code>chord</code></td><td>Chorded keyboard (ARTSEY-style): key combos → text/keys/mouse, with layers and tap-hold</td></tr><tr><td><code>input</code></td><td>Format 3 common surface; <code>Engine = sequence</code> turns a run of keys into other letters</td></tr></table></div></figure><p><strong>A layout is compiled before it is used.</strong> The IME reads only built layouts (<code>.jmb</code>); the <code>.jmt</code> file is the source you edit. Compiling checks the whole file and, for a sequence layout, its dictionary too — so a layout that is offered in the list is one that loads cleanly.</p><pre><code data-lang="sh"><strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>build</strong><strong> my-layout.jmt          </strong><em><span class="tok-c">#</span></em><em><span class="tok-c"> writes my-layout.v9.jmb beside it</span></em>
+<strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>build-dir</strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">%APPDATA%\Jamotong\layouts</span></strong><strong><span class="tok-s">"</span></strong>
+<strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>check</strong><strong> my-layout.jmt          </strong><em><span class="tok-c">#</span></em><em><span class="tok-c"> checks the source and says whether the build is current</span></em></code></pre><p>You rarely need to run these by hand:</p><ul><li>Installing (<code>jamotong.exe --register</code>, which the MSI runs) builds the layouts that ship with Jamotong and the ones already in the machine-wide and your own layout folders.</li><li>The manager app (<code>jamotong.exe</code>, the tray icon) builds anything new or edited when it starts, and after Settings → Layouts → <strong>Apply</strong>.</li><li>Settings → Layouts → <strong>Add</strong> builds the file you pick and reports any error in it.</li></ul><p><strong>Loading a layout</strong> — either:</p><ul><li>copy the <code>.jmt</code> file into <code>%APPDATA%\Jamotong\layouts</code> and start the manager app once, so it gets built; it is added to the layout list <strong>disabled</strong> at the next IME start (turn it on in Settings → Layouts), or</li><li>Settings → Layouts → <strong>Add</strong> and pick the file (added enabled; the manager builds it for you). From a Windows Store app's settings window this cannot start the manager — build the file yourself with <code>jamotong --build</code> and copy it into the layout folder instead.</li></ul><p>A <code>.jmt</code> placed next to <code>jamotong.dll</code> (the install folder, <code>C:\Program Files\Jamotong</code> by default) is <strong>not</strong> built by the manager — that folder needs administrator rights. Run <code>jamotong --build-dir "&lt;install folder>"</code> from an elevated prompt.</p><p>The layout list has no fixed size — add as many as you like and switch through the enabled ones. The bundled <code>example.jmt</code>, <code>example-dvorak.jmt</code> and <code>example-artsey.jmt</code> are commented syntax samples of each type.</p><p><code>layout-ko-onehand.jmt</code> is a <strong>one-hand Hangul layout</strong>: eight left-hand keys, where keys pressed together in the top row (<code>q w e r</code>) give a consonant and in the bottom row (<code>a s d f</code>) a vowel; the jamo then compose the two-set way (finals, double finals, two vowels make ㅘ-type vowels). For a tense consonant press all four top keys together, then the plain one (<code>q+w+e+r</code>, then ㄱ = ㄲ); a consonant typed twice stays two consonants (<code>먹고</code>). Three thumb keys reach everything else: hold <code>v</code> and press a finger to switch to English, symbols, numbers, brackets, navigation, function keys or plain jamo (<code>v</code>+<code>r</code> is back to Hangul); hold <code>b</code> for a one-shot Ctrl/Shift/Alt/Win on the next key (so <code>b</code>+<code>f</code>, then English <code>c</code>, is Ctrl+C); hold space for Backspace, Enter, Delete, Tab and Esc. The file's header has the full table. Add it like any other layout. How the chords are written is in <a href="https://github.com/rubidus-api/jamotong_ime/blob/main/jmt-format.md">jmt-format.md</a>.</p><h3 id="common-header">3.1 Common header<a class="plink" href="#common-header" aria-label="Link to this section" title="Link to this section">#</a></h3><pre><code data-lang="ini"><em><span class="tok-c">#</span></em><em><span class="tok-c"> comment — everything after '#' at line start; blank lines are ignored</span></em>
+<strong><span class="tok-k">Type</span></strong>   <span class="tok-x">=</span> <span class="tok-s">hangul        # static | hangul | chord  (omitted = hangul)</span>
+<strong><span class="tok-k">Name</span></strong>   <span class="tok-x">=</span> <span class="tok-s">my_layout     # shown in the layout list / language bar (up to 63 chars)</span>
+<strong><span class="tok-k">Abbrev</span></strong> <span class="tok-x">=</span> <span class="tok-s">마            # 1–4 characters: the first two are the language on the top line of the tray icon (KO, EN</span><em><span class="tok-c">; ZH → CN, JA → JP), the last two the layout letters on the bottom line (optional)</span></em></code></pre><p>Optional metadata (v2; every key is optional and a v1 file without them loads exactly as before):</p><pre><code data-lang="ini"><strong><span class="tok-k">FormatVersion</span></strong>    <span class="tok-x">=</span> <span class="tok-s">2                 # omitted = 1</span>
+<strong><span class="tok-k">Id</span></strong>               <span class="tok-x">=</span> <span class="tok-s">kim.sebeol391     # stable identity (reverse-domain style recommended)</span>
+<strong><span class="tok-k">Version</span></strong>          <span class="tok-x">=</span> <span class="tok-s">1.2.0             # the layout's own version</span>
+<strong><span class="tok-k">Author</span></strong>           <span class="tok-x">=</span> <span class="tok-s">Name &lt;mail@example.com></span>
+<strong><span class="tok-k">License</span></strong>          <span class="tok-x">=</span> <span class="tok-s">CC0-1.0           # SPDX identifier recommended for shared layouts</span>
+<strong><span class="tok-k">Homepage</span></strong>         <span class="tok-x">=</span> <span class="tok-s">https://example.com/my-layout</span>
+<strong><span class="tok-k">Description</span></strong>      <span class="tok-x">=</span> <span class="tok-s">Sebeolsik 391 with a changed number row</span>
+<strong><span class="tok-k">Locale</span></strong>           <span class="tok-x">=</span> <span class="tok-s">ko-KR</span>
+<strong><span class="tok-k">RequiresJamotong</span></strong> <span class="tok-x">=</span> <span class="tok-s">0.24.0            # refuse to load on older Jamotong, with a clear message</span></code></pre><p><strong>Diagnostics.</strong> A layout with an error is never loaded half-way. Every problem is reported (up to 16) as <code>file:line:column: error|warning: message [code]</code> with a <code>help:</code> hint, e.g. <code>my.jmt:2:9: error: Key: jamo index out of range (C 0..18 / M 0..20 / T 1..27) [E-JMT-RANGE]</code>. Warnings do not block loading: an unknown header key (<code>Athor = …</code> → <em>did you mean 'Author'?</em>), or an <code>Abbrev</code> longer than 4 characters. A <strong>newer <code>FormatVersion</code></strong> than this Jamotong reads is an error (<code>E-JMT-FORMAT-NEWER</code>): loading only the parts an old version understands would silently give a different layout. An unrecognised line is a warning in a version-1 file and an <strong>error</strong> from <code>FormatVersion = 2</code>, so typos in new files cannot silently drop keys.</p><p>Keys are always identified by <strong>the character the physical key produces on a US QWERTY base</strong>, including Shift: <code>k</code> is the K key, <code>K</code> is Shift+K, <code>;</code> <code>!</code> etc. work too.</p><h3 id="deriving-a-layout--extends--include">3.2 Deriving a layout — <code>Extends</code> / <code>Include</code><a class="plink" href="#deriving-a-layout--extends--include" aria-label="Link to this section" title="Link to this section">#</a></h3><p>Start from another layout and write only what changes:</p><pre><code data-lang="ini"><strong><span class="tok-k">FormatVersion</span></strong> <span class="tok-x">=</span> <span class="tok-s">2</span>
+<strong><span class="tok-k">Type</span></strong>    <span class="tok-x">=</span> <span class="tok-s">hangul</span>
+<strong><span class="tok-k">Extends</span></strong> <span class="tok-x">=</span> <span class="tok-s">@ko_3bul          # a built-in (@ko_2bul, @ko_3bul, @en_dvorak, @en_qwerty) or ./base.jmt</span>
+<strong><span class="tok-k">Name</span></strong>    <span class="tok-x">=</span> <span class="tok-s">my 3-beol</span>
+<strong><span class="tok-k">Key 1</span></strong>   <span class="tok-x">=</span> <span class="tok-s">M13               # redefine a key (the later line wins)</span>
+<strong><span class="tok-k">Key 2</span></strong>   <span class="tok-x">=</span> <span class="tok-s">-                 # '-' removes a key inherited from the base</span>
+<strong><span class="tok-k">Combine M 8 0</span></strong> <span class="tok-x">=</span> <span class="tok-s">-           # '-' removes an inherited combination rule</span>
+<strong><span class="tok-k">Include</span></strong> <span class="tok-x">=</span> <span class="tok-s">common-rules.jmt  # paste another file's lines here (several Include lines allowed)</span></code></pre><p>One <code>Extends</code> line per file, at most 4 levels deep; a loop between files and a <code>Type</code> different from the base are errors. Name/Abbrev are inherited unless you set them; the base's <code>Id</code>, <code>Version</code>, <code>Author</code>, … are not. In a chord layout, a <code>Chord</code>/<code>Hold</code> that the base already defines (same layer, same keys in any order, same tap/hold) <strong>replaces</strong> the inherited one; the same chord written twice in <em>one</em> file keeps the first and warns <code>W-JMT-DUP-CHORD</code>. Dubeolsik (<code>@ko_2bul</code>) can be a base too: <code>Extends = @ko_2bul</code> keeps its 2-set behaviour (<code>Composition = dubeol</code>, below) and you change only the keys you list.</p><h3 id="shift-level-physical-keys-and-blocks-v2">3.3 Shift level, physical keys and blocks (v2)<a class="plink" href="#shift-level-physical-keys-and-blocks-v2" aria-label="Link to this section" title="Link to this section">#</a></h3><pre><code data-lang="ini"><strong><span class="tok-k">Key q shift</span></strong> <span class="tok-x">=</span> <span class="tok-s">C1         # the Shift face of q (= 'Key Q')</span><em><span class="tok-c">; symbols too: 'Key 1 shift' is '!'</span></em>
+<strong><span class="tok-k">Key q base</span></strong>  <span class="tok-x">=</span> <span class="tok-s">C0         # the unshifted face (the default)</span>
+<strong><span class="tok-k">Key @Q</span></strong>      <span class="tok-x">=</span> <span class="tok-s">C0         # a key named by its US QWERTY position</span>
+<strong><span class="tok-k">Key @SC10</span></strong>   <span class="tok-x">=</span> <span class="tok-s">C0         # ... or by its scan code (hex)</span>
+<strong><span class="tok-k">Key @VK_OEM_1</span></strong> <span class="tok-x">=</span> <span class="tok-s">T4       # ... or by its virtual-key name</span>
+<strong><span class="tok-k">Map @SC11 shift</span></strong> <span class="tok-x">=</span> <span class="tok-s">W      # works in static layouts too</span>
+
+<span class="tok-s">Begin Combine C          # a block: each inner line gets the prefix 'Combine C'</span>
+  <strong><span class="tok-k">0 0</span></strong> <span class="tok-x">=</span> <span class="tok-s">1</span>
+  <strong><span class="tok-k">3 3</span></strong> <span class="tok-x">=</span> <span class="tok-s">4</span>
+<span class="tok-s">End</span></code></pre><p>A physical key names one key per line and resolves to the character that key produces on a US QWERTY layout — the IME still reads keys through that mapping, so on a non-US Windows keyboard layout the result follows Windows' key codes (not yet verified on such layouts). <code>altgr</code> is rejected: the IME does not read the AltGr face. Blocks do not nest; a missing <code>End</code> is an error.</p><h3 id="authoring-in-the-manager-jamotongexe">3.4 Authoring in the manager (<code>jamotong.exe</code>)<a class="plink" href="#authoring-in-the-manager-jamotongexe" aria-label="Link to this section" title="Link to this section">#</a></h3><ul><li><strong>File ▸ New copy of a built-in layout</strong> — a complete editable copy of Sebeolsik final, Dvorak or QWERTY.</li><li><strong>File ▸ New derived layout</strong> — an <code>Extends = @…</code> template: write only what changes.</li><li><strong>Tools ▸ Validate layout</strong> — full diagnostics (all errors and warnings, with line:column and help). Relative <code>Extends</code>/<code>Include</code> paths are resolved from the file's own folder.</li><li><strong>Tools ▸ Try this file</strong> — load the file you are editing and type in the box at the bottom, before installing it (static and hangul layouts).</li><li><strong>File ▸ Export expanded</strong> — the same as <code>--expand</code>; <strong>File ▸ Install to my layouts</strong> — validate and copy to <code>%APPDATA%\Jamotong\layouts</code> (asks before replacing).</li></ul><h3 id="command-line-tools">3.5 Command-line tools<a class="plink" href="#command-line-tools" aria-label="Link to this section" title="Link to this section">#</a></h3><pre><code data-lang>jamotong.exe --check  my.jmt [--json]          # validate only; exit 0 = loads, 1 = errors
+jamotong.exe --export @ko_3bul -o ko_3bul.jmt  # write a built-in layout as a complete .jmt
+jamotong.exe --expand my.jmt -o flat.jmt       # resolve Extends/Include into one file</code></pre><p><code>--expand</code> writes a canonical file (comments and line order are not kept; expanding it again gives the same file). <code>--json</code> prints machine-readable diagnostics for editors.</p><h3 id="static-layouts-the-v4-grammar">3.6 Static layouts (the v4 grammar)<a class="plink" href="#static-layouts-the-v4-grammar" aria-label="Link to this section" title="Link to this section">#</a></h3><p>One key gives one character and no automaton runs. The whole layout is a <code>map char</code> block: the left string is what the key gives on a US keyboard, the right string is what this layout gives instead. Keys you do not name keep their own character, so <strong>QWERTY is a layout with no mappings at all</strong>:</p><pre><code data-lang="lowlayout">layout name "qwerty" .
+layout format 4 .
+engine none .                  rem no automaton - one key, one character
+
+rem no `map char` block: every key passes through untouched.
+rem This is exactly what `jamotong --export @en_qwerty` writes.</code></pre><p>Writing a key to itself is allowed but pointless, so a real static layout only lists what it changes. Here is a <strong>complete</strong> one - Dvorak, every key including the shifted face (<code>jamotong --export @en_dvorak</code> writes this file):</p><pre><code data-lang="lowlayout">layout name "dvorak" .
+layout format 4 .
+engine none .
+
+map char do
+  "-" "[" .  "=" "]" .  "_" "{" .  "+" "}" .
+  "q" "'" .  "w" "," .  "e" "." .  "r" "p" .  "t" "y" .  "y" "f" .
+  "u" "g" .  "i" "c" .  "o" "r" .  "p" "l" .  "[" "/" .  "]" "=" .
+  "a" "a" .  "s" "o" .  "d" "e" .  "f" "u" .  "g" "i" .  "h" "d" .
+  "j" "h" .  "k" "t" .  "l" "n" .  ";" "s" .  "'" "-" .
+  "z" ";" .  "x" "q" .  "c" "j" .  "v" "k" .  "b" "x" .  "n" "b" .
+  "m" "m" .  "," "w" .  "." "v" .  "/" "z" .
+  "Q" "\"" .  "W" "&lt;" .  "E" ">" .  "R" "P" .  "T" "Y" .  "Y" "F" .
+  "U" "G" .  "I" "C" .  "O" "R" .  "P" "L" .  "{" "?" .  "}" "+" .
+  "S" "O" .  "D" "E" .  "F" "U" .  "G" "I" .  "H" "D" .  "J" "H" .
+  "K" "T" .  "L" "N" .  ":" "S" .  "\"" "_" .
+  "Z" ":" .  "X" "Q" .  "C" "J" .  "V" "K" .  "B" "X" .  "N" "B" .
+  "&lt;" "W" .  ">" "V" .  "?" "Z" .
+end</code></pre><p>A key string is one key, written as text, so punctuation keys need no escaping beyond <code>\"</code> and <code>\\</code>. The space key is written <code>" "</code>.</p><h3 id="hangul-layouts-the-v4-grammar">3.7 Hangul layouts (the v4 grammar)<a class="plink" href="#hangul-layouts-the-v4-grammar" aria-label="Link to this section" title="Link to this section">#</a></h3><p>Assign a jamo to each key and state the combining rules; the automaton does the rest (inline preview, commit, jamo-wise backspace, hanja conversion). Layout files are written in the <strong>v4 grammar</strong>: <code>rem</code> comments, forms closed by<span style="white-space: pre-wrap">&#x20;</span><code> .</code>, and words instead of symbols.</p><p><strong>What you write depends on whether the layout is two-set or three-set.</strong></p><pre><code data-lang="lowlayout">rem Two-set: the key names the jamo; the automaton decides the slot
+layout name "my dubeolsik" .
+layout format 4 .
+engine hangul .
+
+map jamo do
+  "r" "ㄱ" .  "s" "ㄴ" .  "e" "ㄷ" .  "k" "ㅏ" .  "j" "ㅓ" .
+end
+map jamo do  "R" "ㄲ" .  "E" "ㄸ" .  end        rem the shift face is the key string itself
+
+combine jong "ㄱ" "ㅅ" be "ㄳ" .                 rem a consonant cluster
+combine mid  "ㅗ" "ㅏ" be "ㅘ" .                 rem a compound vowel</code></pre><pre><code data-lang="lowlayout">rem Three-set: the file fixes the slot
+map cho  do  "k" "ㄱ" .  "h" "ㄴ" .  "j" "ㅇ" .  end
+map mid  do  "f" "ㅏ" .  "d" "ㅣ" .  end
+map jong do  "s" "ㄴ" .  "x" "ㄱ" .  end
+moachigi .                                      rem turn on order-free simultaneous input</code></pre><p><strong>Conditional keys</strong> - one key can give a different jamo depending on what the syllable holds. The first line that matches wins.</p><pre><code data-lang="lowlayout">guard jongslot be cho and jung and not jong .
+map jong when jongslot do  "f" "ㄻ" .  end      rem in the final slot it is a cluster
+map mid do                 "f" "ㅏ" .  end      rem otherwise a vowel</code></pre><p>A guard can ask about <code>cho</code>, <code>jung</code>, <code>jong</code>, <code>empty</code> and compare numbers (<code>jong eq 8</code>); the operators are words (<code>not and or eq ne lt le gt ge</code>). Jamo are written as jamo letters, and numbers are accepted too - choseong 0ㄱ..18ㅎ, jungseong 0ㅏ..20ㅣ, jongseong 1ㄱ..27ㅎ.</p><p><code>jamotong --export @ko_2bul -o mine.jmt</code> writes a built-in layout out as a v4 file to start from, and six layouts (<code>layout-*.jmt</code>) are already in the install folder.</p><p><strong>A complete layout.</strong> Here is the standard two-set (두벌식) keyboard in full - every key and every combining rule. This is the file <code>jamotong --export @ko_2bul</code> writes, and <code>layout-ko-2bul.jmt</code> in the install folder:</p><pre><code data-lang="lowlayout">layout name "ko_2bul" .
+layout format 4 .
+engine hangul .
+
+rem two-set: the key says the jamo, the automaton picks the slot
+map jamo do
+  "A" "ㅁ" .  "B" "ㅠ" .  "C" "ㅊ" .  "D" "ㅇ" .  "E" "ㄸ" .  "F" "ㄹ" .
+  "G" "ㅎ" .  "H" "ㅗ" .  "I" "ㅑ" .  "J" "ㅓ" .  "K" "ㅏ" .  "L" "ㅣ" .
+  "M" "ㅡ" .  "N" "ㅜ" .  "O" "ㅒ" .  "P" "ㅖ" .  "Q" "ㅃ" .  "R" "ㄲ" .
+  "S" "ㄴ" .  "T" "ㅆ" .  "U" "ㅕ" .  "V" "ㅍ" .  "W" "ㅉ" .  "X" "ㅌ" .
+  "Y" "ㅛ" .  "Z" "ㅋ" .  "a" "ㅁ" .  "b" "ㅠ" .  "c" "ㅊ" .  "d" "ㅇ" .
+  "e" "ㄷ" .  "f" "ㄹ" .  "g" "ㅎ" .  "h" "ㅗ" .  "i" "ㅑ" .  "j" "ㅓ" .
+  "k" "ㅏ" .  "l" "ㅣ" .  "m" "ㅡ" .  "n" "ㅜ" .  "o" "ㅐ" .  "p" "ㅔ" .
+  "q" "ㅂ" .  "r" "ㄱ" .  "s" "ㄴ" .  "t" "ㅅ" .  "u" "ㅕ" .  "v" "ㅍ" .
+  "w" "ㅈ" .  "x" "ㅌ" .  "y" "ㅛ" .  "z" "ㅋ" .
+end
+
+combine mid "ㅗ" "ㅏ" be "ㅘ" .
+combine mid "ㅗ" "ㅐ" be "ㅙ" .
+combine mid "ㅗ" "ㅣ" be "ㅚ" .
+combine mid "ㅜ" "ㅓ" be "ㅝ" .
+combine mid "ㅜ" "ㅔ" be "ㅞ" .
+combine mid "ㅜ" "ㅣ" be "ㅟ" .
+combine mid "ㅡ" "ㅣ" be "ㅢ" .
+combine jong "ㄱ" "ㅅ" be "ㄳ" .
+combine jong "ㄴ" "ㅈ" be "ㄵ" .
+combine jong "ㄴ" "ㅎ" be "ㄶ" .
+combine jong "ㄹ" "ㄱ" be "ㄺ" .
+combine jong "ㄹ" "ㅁ" be "ㄻ" .
+combine jong "ㄹ" "ㅂ" be "ㄼ" .
+combine jong "ㄹ" "ㅅ" be "ㄽ" .
+combine jong "ㄹ" "ㅌ" be "ㄾ" .
+combine jong "ㄹ" "ㅍ" be "ㄿ" .
+combine jong "ㄹ" "ㅎ" be "ㅀ" .
+combine jong "ㅂ" "ㅅ" be "ㅄ" .</code></pre><p>Jamo are written as the jamo letters themselves. The shift faces are ordinary keys here - <code>"Q"</code> is the key that gives <code>Q</code> on a US keyboard - so nothing has to say "shift".</p><ul><li><strong>Without <code>moachigi</code></strong> (the default, sequential): jamo are entered one keystroke at a time in order — the usual typing style.</li><li><strong>With <code>moachigi .</code></strong> (simultaneous / "moa-chigi"): several keys pressed together form one syllable, and <code>combine</code> rules match <strong>regardless of order</strong> (<code>"ㄱ" "ㅅ"</code> also matches <code>"ㅅ" "ㄱ"</code>). Use this for simultaneous-stroke Sebeolsik variants.</li></ul><p>Up to 256 <code>combine</code> rules per layout.</p><h3 id="chord-layouts-the-v4-grammar">3.8 Chord layouts (the v4 grammar)<a class="plink" href="#chord-layouts-the-v4-grammar" aria-label="Link to this section" title="Link to this section">#</a></h3><p>A small set of "chord keys" is pressed <strong>together and released</strong> to perform an action — the model used by one-hand keyboards such as ARTSEY. Actions are delivered as real key/mouse events, so they work in any app and even outside Hangul mode. Chord layouts are written in the same <strong>v4 grammar</strong> as hangul layouts: <code>rem</code> comments, forms closed by<span style="white-space: pre-wrap">&#x20;</span><code> .</code>, <code>do … end</code> blocks, and words instead of symbols.</p><pre><code data-lang="lowlayout">layout name "ex_chord" .
+layout format 4 .
+engine none .
+
+keys "arts" "eyio" .        rem the keys this layout uses, in bit order (0..31)
+chordterm 50 .              rem how long to wait for a bigger chord (ms, 1-1000)
+holdterm 200 .              rem tap/hold threshold (ms, 1-5000)
+holdpolicy interrupt .      rem interrupt: another key confirms the hold; timeout: only after holdterm
+
+chord "a"   be text "a" .           rem one key
+chord "ar"  be text "b" .           rem a+r together
+chord "art" be text "the" .         rem three keys = a whole word</code></pre><p><code>keys</code> comes before the chords and gives every key its bit, in the order written. A chord is simply the string of the keys it uses. Up to 16 layers and 2048 chords; the same chord written twice in one file is an error.</p><h4 id="actions-after-be">Actions (after <code>be</code>)<a class="plink" href="#actions-after-be" aria-label="Link to this section" title="Link to this section">#</a></h4><figure class="tbl"><div class="tblwrap"><table><tr><th>Form</th><th>Meaning</th></tr><tr><td><code>text "the"</code></td><td>Types the text (<strong>at most 23 characters</strong>). Escapes are the closed v4 set: <code>\​n</code> <code>\​t</code> <code>\\</code> <code>\​"</code> <code>\​xNN</code> <code>\​uXXXX</code> <code>\​UXXXXXXXX</code> …</td></tr><tr><td><code>key enter</code></td><td>One special key. Names below.</td></tr><tr><td><code>key f4 (mods ctrl alt)</code></td><td>The key with modifiers: <code>shift ctrl alt gui</code> and the <code>r…</code> right-hand names.</td></tr><tr><td><code>mod shift</code> / <code>layer num</code></td><td>The short form: on a <code>chord</code> it is one-shot, on a <code>hold</code> it lasts while held.</td></tr><tr><td><code>oneshot (mod shift)</code></td><td><strong>One-shot modifier</strong> — the next chord only (<code>sticky</code> means the same).</td></tr><tr><td><code>oneshot (layer num)</code></td><td><strong>One-shot layer</strong> — the next chord is looked up there.</td></tr><tr><td><code>momentary (layer num)</code></td><td>The layer (or <code>mod</code>) applies <strong>while the chord is held</strong>.</td></tr><tr><td><code>toggle (layer mouse)</code></td><td>Switch the layer on; the same chord switches it back to <code>base</code>.</td></tr><tr><td><code>switch (layer base)</code></td><td>Go to the layer and stay.</td></tr><tr><td><code>pointer (move 12 0)</code></td><td>Move the pointer by (dx, dy) pixels; add <code>(profile fast)</code> — <code>slow</code> <code>normal</code> <code>fast</code> <code>scroll</code>.</td></tr><tr><td><code>pointer (click left)</code></td><td>Mouse button: <code>click</code> / <code>down</code> / <code>up</code> / <code>dragtoggle</code>, with <code>left</code> <code>right</code> <code>middle</code>.</td></tr><tr><td><code>pointer (wheel 0 -​1)</code></td><td>Scroll (<code>wheel 1 0</code> scrolls right).</td></tr><tr><td><code>macro label</code></td><td>Run a macro defined by <code>macro label do … end</code>.</td></tr><tr><td><code>cancel</code></td><td>Stop moving, drop a held drag, cancel a running macro.</td></tr></table></div></figure><p>A minus sign attached to digits is part of the number (<code>move -12 0</code>); <code>pointer move</code> takes -10000…10000. A word cannot hold a minus sign in this language, so the third-generation <code>drag-toggle</code> is written <code>dragtoggle</code>. Key names accepted by <code>key</code>:</p><pre><code data-lang>Navigation : left right up down home end pgup pgdn ins del
+Editing    : back enter tab space esc
+Numpad     : kp0-kp9 kpadd kpsub kpmul kpdiv kpdot kpenter
+Modifiers  : lshift rshift lctrl rctrl lalt ralt lwin rwin   (as plain keys)
+Locks/misc : caps numlock scroll pause apps prtsc sleep
+Media      : volup voldown mute mplay mnext mprev mstop
+Browser    : browserback browserfwd browserrefresh browserhome mail calc mediasel
+Function   : f1 … f24  (including the invisible f13-f24)
+Single char: any letter/digit, e.g.  key x</code></pre><h4 id="layers-and-macros">Layers and macros<a class="plink" href="#layers-and-macros" aria-label="Link to this section" title="Link to this section">#</a></h4><pre><code data-lang="lowlayout">chord "ay" be oneshot (layer num) .   rem the next chord only
+chord "as" be toggle (layer mouse) .  rem on/off
+
+layer num do
+  chord "a" be text "1" .
+  chord "r" be text "2" .
+end
+
+layer mouse do
+  chord "a"  be pointer (move -20 0) .
+  chord "ar" be pointer (click left) .
+  chord "as" be toggle (layer mouse) .   rem press again to return to base
+end
+
+macro label do                 rem a finite, cancelable sequence (up to 128 steps, 3 s)
+  text "item: " .
+  key left .
+  wait 40 .                    rem ms (1-2000); the IME never blocks while waiting
+  with (mods ctrl shift) .
+  key right .
+  endwith .
+end
+chord "ao" be macro label .</code></pre><p>A <code>chord</code> inside <code>layer … do … end</code> belongs to that layer; outside any block it belongs to <code>base</code>. Layers may be used before they are defined. A macro is defined before the chord that points at it. One macro runs at a time; any other key, <code>cancel</code>, a focus change or a layout switch stops it and releases the modifiers it pressed. There is no repetition, no condition, and nothing that reads the clipboard or files.</p><h4 id="tap-vs-hold">Tap vs. hold<a class="plink" href="#tap-vs-hold" aria-label="Link to this section" title="Link to this section">#</a></h4><p>The same chord can do two things — a quick <strong>tap</strong> (<code>chord</code>) and a <strong>hold</strong> (<code>hold</code>):</p><pre><code data-lang="lowlayout">chord "e" be text " " .
+hold  "e" be momentary (layer num) .   rem while held: the num layer
+chord "y" be key back .
+hold  "y" be mod lctrl .               rem while held: other keys arrive as Ctrl+&lt;key></code></pre><ul><li>A <code>hold</code> whose action is <code>mod</code>/<code>layer</code> is <strong>sustained</strong>: it turns on when another key is pressed while you keep holding, and reverts on release. Keeping the keys pressed without touching anything else also turns it on after <code>holdterm</code>.</li><li>Any other hold action (<code>text</code>, <code>key</code>, <code>pointer</code>) fires <strong>after <code>holdterm</code></strong>, instead of the tap action, when you release. If a chord has only a <code>hold</code> entry, it fires on release regardless of timing.</li><li><strong>Bigger chords win</strong>: with <code>hold "ar"</code> and <code>chord "art"</code>, pressing a r t within <code>chordterm</code> types the three-key action; the <code>ar</code> hold only starts when no bigger chord can still form.</li><li><strong>Rolling</strong>: the first release closes a chord. A new key pressed before the rest are released fires the closed chord first and starts the next one.</li><li><strong>Pointer</strong>: <code>pointer (move …)</code> / <code>(wheel …)</code> on a <code>hold</code> runs while you hold — it accelerates to the profile's limit, opposite directions cancel and diagonals are normalized. On a <code>chord</code> it happens once. A drag started with <code>dragtoggle</code> is released by the same chord, by <code>cancel</code>, or when focus or layout changes.</li></ul><h4 id="complete-example">Complete example<a class="plink" href="#complete-example" aria-label="Link to this section" title="Link to this section">#</a></h4><p><code>example-artsey.jmt</code> in the distribution shows all of the above in one working file: letters, word chords, Backspace/Space/Enter, one-shot Shift, one-shot and momentary number layers, a toggled mouse layer (pointer movement, clicks, wheel), tap/hold pairs and media keys. Copy it, keep the <code>keys</code> declaration, and fill in your own chord table (e.g. the published ARTSEY map). Its <code>note DOC … DOC</code> header summarises the grammar in the file itself.</p><h4 id="sequence-input-v3">Sequence input (v3)<a class="plink" href="#sequence-input-v3" aria-label="Link to this section" title="Link to this section">#</a></h4><p>A <strong>sequence layout</strong> turns a <em>run</em> of Latin keys into other letters — romaji to kana, for example. The table is not written in the layout file: it lives in a <strong>dictionary</strong> that you compile once. Jamotong reads only the compiled file, and a layout whose dictionary is missing or damaged is not offered at all.</p><p>Write the dictionary source <code>romaji-kana.jdt</code> (UTF-8, one entry per line, a tab between the two columns):</p><pre><code data-lang>JamotongData 1
+Type = sequence
+Name = romaji kana
+License = CC0-1.0
+a \u{3042}
+i \u{3044}
+ka  \u{304B}
+ki  \u{304D}
+ko  \u{3053}
+n \u{3093}
+na  \u{306A}
+ni  \u{306B}
+chi \u{3061}
+ha  \u{306F}</code></pre><p>Build it (the letters may also be written directly instead of <code>\u{...}</code>):</p><pre><code data-lang="sh"><strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>build-dict</strong><strong> romaji-kana.jdt</strong><strong><span class="tok-x"> -</span></strong><strong>o</strong><strong> romaji-kana.jdb</strong></code></pre><p>Then the layout file only says which dictionary it uses:</p><pre><code data-lang="ini"><strong><span class="tok-k">FormatVersion</span></strong>    <span class="tok-x">=</span> <span class="tok-s">3</span>
+<strong><span class="tok-k">Type</span></strong>             <span class="tok-x">=</span> <span class="tok-s">input</span>
+<strong><span class="tok-k">Engine</span></strong>           <span class="tok-x">=</span> <span class="tok-s">sequence</span>
+<strong><span class="tok-k">RequiresJamotong</span></strong> <span class="tok-x">=</span> <span class="tok-s">0.39.1</span>
+<strong><span class="tok-k">Name</span></strong>             <span class="tok-x">=</span> <span class="tok-s">romaji kana</span>
+<strong><span class="tok-k">Abbrev</span></strong>           <span class="tok-x">=</span> <span class="tok-s">KANA</span>
+<strong><span class="tok-k">Dictionary</span></strong>       <span class="tok-x">=</span> <span class="tok-s">romaji-kana.jdb</span>
+<strong><span class="tok-k">OnUnmatched</span></strong>      <span class="tok-x">=</span> <span class="tok-s">flush     # flush (default): type the pending letters. cancel: drop them</span></code></pre><ul><li><strong>Longest match wins.</strong> With <code>n</code>, <code>na</code> and <code>ni</code> in the dictionary, <code>n</code> waits: <code>ni</code> becomes に, while <code>nk</code> types ん and starts a new <code>k</code>. Typing <code>konnichiha</code> gives こんにちは.</li><li><strong>Pending letters are shown, not inserted.</strong> They appear in the preview chip next to the caret (in the manager's test box, as selected text) and only reach the document once they are decided.</li><li><strong>Backspace</strong> takes back one pending letter; letters already in the document are left alone. <strong>Esc</strong> drops the pending input. Switching layouts with the layout key types what was pending; a focus change (another window, the language bar) drops it — it was never in the document.</li><li><strong>Space, Enter, Tab and the arrow keys belong to the application.</strong> If something was pending, it is typed into the document first.</li><li>The dictionary is looked up beside the layout file, then in <code>%APPDATA%\Jamotong\dicts</code>, then in <code>%PROGRAMDATA%\Jamotong\dicts</code>. The name is a plain file name ending in <code>.jdb</code>.</li></ul><p><strong>Readings and candidates (optional).</strong> With a candidate dictionary the letters the engine produces are not committed at once: they collect in a reading the IME owns (shown next to the caret), and the convert key turns that reading into a candidate list.</p><pre><code data-lang="ini"><strong><span class="tok-k">Dictionary</span></strong>  <span class="tok-x">=</span> <span class="tok-s">romaji-kana.jdb     # keys -> letters</span>
+<strong><span class="tok-k">Candidates</span></strong>  <span class="tok-x">=</span> <span class="tok-s">kana-words.jdb      # a reading -> several candidates</span>
+<strong><span class="tok-k">ConvertKey</span></strong>  <span class="tok-x">=</span> <span class="tok-s">space               # space | tab | hanja | convert | f9</span></code></pre><p>The candidate dictionary source uses <code>Type = candidates</code> and repeats the same reading once per candidate, in the order you want them offered:</p><pre><code data-lang>JamotongData 1
+Type = candidates
+かな  仮名
+かな  金娜</code></pre><p>Backspace takes back one letter of the reading, Esc drops it, and switching layouts or leaving the window commits the reading as it is — the IME never picks a candidate for you. A choice that arrives after the reading changed is dropped. Without <code>Candidates</code> nothing changes: the letters go straight into the document as before.</p><p><strong>A chord front end (optional).</strong> An input layout may also declare chords. Then the chords decide first and only what they produce with <code>symbol</code> goes into the engine — the same physical key is never consumed twice:</p><pre><code data-lang="ini"><strong><span class="tok-k">Key jkl;</span></strong> <span class="tok-x">=</span> <span class="tok-s">0</span>
+<strong><span class="tok-k">Chord j</span></strong>  <span class="tok-x">=</span> <span class="tok-s">symbol "k"      # logical input for the engine, not a key event</span>
+<strong><span class="tok-k">Chord jk</span></strong> <span class="tok-x">=</span> <span class="tok-s">symbol "a"      # a bigger chord wins</span>
+<strong><span class="tok-k">Chord l</span></strong>  <span class="tok-x">=</span> <span class="tok-s">text "hello"    # text and key actions skip the engine and go out as real input</span>
+<strong><span class="tok-k">Hold j</span></strong>   <span class="tok-x">=</span> <span class="tok-s">momentary layer(num)</span>
+<strong><span class="tok-k">Hold ;</span></strong>   <span class="tok-x">=</span> <span class="tok-s">oneshot mod(shift)   # hold to arm Shift for the next chord, then let go</span></code></pre><p>A symbol the engine cannot use (no entry starts with it) is typed as it is, so nothing is lost. Chord layouts (<code>Type = chord</code>) have no engine, so <code>symbol</code> there is an error. Everything else in a chord layout — layers, tap/hold, pointer actions, macros — works the same in an input layout.</p><p><strong>Korean layouts that come with it.</strong> Six layouts are installed alongside the program: Dubeolsik standard, Sebeolsik Final (3-91), Sebeolsik 390, Sebeolsik Final shift-free, Sebeolsik 3-2011 and Sebeolsik 3-2012. Each was typed from its published arrangement table by Jamotong (see <code>COPYRIGHT.md</code>). To adapt one, copy <code>layout-*.jmt</code> from the install folder into <code>%APPDATA%\Jamotong\layouts</code> and edit it there; the manager app rebuilds it.</p><p><strong>Bringing in a Windows keyboard layout.</strong> If a layout you want already exists as a Microsoft Keyboard Layout Creator source (<code>.klc</code>), convert it:</p><pre><code data-lang="sh"><strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>import-klc</strong><strong> us-dvorak.klc</strong><strong><span class="tok-x"> -</span></strong><strong>o</strong><strong> dvorak.jmt</strong>
+<strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>check</strong><strong> dvorak.jmt</strong></code></pre><p>Each key's normal and Shift faces are carried over into a static layout. Dead keys, ligatures and the AltGr face are not — they are counted and named in the report so you know what to add by hand.</p><p><strong>Bringing in a Nalgaeset layout.</strong> Most Korean three-set (세벌식) layouts are shared as Nalgaeset input method files (<code>.key</code> for the key table, <code>.ist</code> for a whole input scheme). The <strong>key table</strong> is carried over into a hangul layout:</p><pre><code data-lang="sh"><strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>import-ngs</strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">sebeol 3-2012.key</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x"> -</span></strong><strong>o</strong><strong> 3-2012.jmt</strong>
+<strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>check</strong><strong> 3-2012.jmt</strong></code></pre><p>The result is written in the <strong>v4 grammar</strong>. Jamo keys are carried over, and a key that gives a different jamo <strong>depending on the slot</strong> (shift-free and alternating layouts) becomes a <code>when jongslot</code> guard: a final consonant in the final slot, a vowel in the vowel slot, an initial otherwise. Nalgaeset's condition bytes themselves are <strong>not read</strong> - they are its own automaton's state numbers - so what is used is only the shape, "which slots can this key fill". Type with an imported layout once to confirm it. The cluster and compound-vowel tables are added from the standard modern Hangul rules, because the Nalgaeset file does not carry them. What is not carried over is counted: formulas with no jamo (symbols and functions), character keys in a hangul layout, jamo codes we do not know, and every automaton and option.</p><p><strong>Bringing in dictionary data you already have.</strong> Word lists worth typing with are large, and the ones worth using are other people's work. Jamotong ships none of them; it converts what you choose:</p><pre><code data-lang="sh"><strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>import-dict</strong><strong> japanese.txt</strong><strong><span class="tok-x"> -</span></strong><strong>o</strong><strong> kana-words.jdt</strong><strong><span class="tok-x"> --</span></strong><strong>limit</strong><strong> 50000 </strong><strong><span class="tok-x">\</span></strong>
+<strong><span class="tok-x">         --</span></strong><strong>name</strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">Japanese words</span></strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-x"> --</span></strong><strong>license</strong><strong> </strong><strong><span class="tok-s">"</span></strong><strong><span class="tok-s">see DICTIONARY-LICENSE.txt</span></strong><strong><span class="tok-s">"</span></strong>
+<strong>jamotong</strong><strong><span class="tok-x"> --</span></strong><strong>build-dict</strong><strong>  kana-words.jdt</strong><strong><span class="tok-x"> -</span></strong><strong>o</strong><strong> kana-words.jdb</strong></code></pre><p><code>--import-dict</code> reads a plain two-column TSV (<code>reading&lt;TAB>surface</code>) and the five-column form used by several open Japanese dictionaries (<code>reading lid rid cost surface</code>). Rows are sorted by reading, and by cost within one reading, so the cheapest — the most common — candidate is offered first. <code>--limit N</code> keeps the N cheapest rows, which is how you cut a 90 MB dictionary down to something that opens instantly. A reading may be kana, Hangul or any other text, up to 96 bytes of UTF-8 (about thirty kana); a surface is up to 64 characters. Comments, blank lines, rows that are too long and rows whose text is not valid UTF-8 are skipped and counted — the importer never writes a row the compiler would refuse. The same reading and surface twice (common in word data that differs only in part of speech) is kept once, so the candidate list is not filled with repeats, and <code>--limit</code> is applied after that. <code>--name</code> and <code>--license</code> are written into the dictionary itself, so a dictionary that is passed on still says where it came from. The entries keep the licence of the file they came from, so check it before you pass the result on.</p><p>Measured on one 7 MB shard of an open Japanese dictionary (128,908 rows): 123,381 entries kept, 5,527 readings too long, 0.08 s to convert, 0.08 s to build, 5.3 MB of <code>.jdb</code>, 1.6 ms to open.</p><p><strong>Japanese (romaji).</strong> The <strong>Japanese</strong> feature of the installer (0.70.0) adds <strong>Japanese (romaji)</strong>, switched on. Type romaji (<code>nihongo</code>, <code>kka</code> for っか, <code>-</code> for ー); the reading shows as kana. <strong>Space</strong> converts: the first candidate is the whole sentence (<code>denshadekaishaniiku</code> → 電車で会社に行く), then the words for the reading, hiragana and katakana. 1-9 pick, <strong>Enter</strong> types the kana as they are, Esc clears. <strong>Segments (0.73.0)</strong>: when the sentence has two or more segments, Space shows it converted with the segment being edited in brackets (<code>[私は]日本語を話します</code>) and the candidates for that segment. <strong>←/→</strong> move to another segment, <strong>Shift+←/→</strong> make it shorter or longer (the rest is cut again), <strong>↑/↓</strong> or Space move through the candidates, 1-9 pick one and go to the next segment, <strong>Enter</strong> types the sentence, Backspace or Esc go back to the kana; typing on types the sentence first. Nothing is learned from what you pick. <strong>F6</strong> hiragana, <strong>F7</strong> katakana, <strong>F8</strong> half-width katakana, <strong>F9</strong> full-width and <strong>F10</strong> half-width romaji. Punctuation comes as 、。「」・〜！？ (Layout Options can turn it off). <strong>Custom phrases</strong>: Layout Options ▸ Edit custom phrases opens <code>japanese-phrases.txt</code>, one per line, the reading in kana then the text (<code>よろ よろしくお願いします</code>); they come first. The dictionary is the open-source Mozc dictionary (about 500,000 entries) with its part-of-speech connection costs (0.71.0): the sentence is chosen as Mozc chooses it, word costs plus the cost of each word following the one before (私は日本語を話します, 友達と映画を見ました) - 42 of our 50 test sentences come out right at once (15 in 0.70.0). Words that need wider context (降る/フル, 重い/思い) may need picking from the candidates; there is no learning. Its licences are installed in <code>licenses\japanese</code>.</p><p><strong>Chinese (pinyin).</strong> Two features of the installer (0.70.0; separate MSIs from 0.62 to 0.69): <strong>Chinese Simplified</strong> and <strong>Chinese Traditional</strong>. Each adds its layout - <strong>Chinese Simplified (pinyin)</strong> or <strong>Chinese Traditional (pinyin)</strong> - switched <strong>on</strong> in your layout list (if you switch it off, it stays off). Type pinyin without tones; as in other Chinese input methods the <strong>candidates show while you type</strong>. Space takes the highlighted one, 1-9 pick, <code>-</code> <code>=</code> turn pages, <code>[</code> <code>]</code> take only the first or last character of the word (以词定字), Enter types the letters as they are and Esc clears. The first candidate is the <strong>whole sentence</strong> (<code>woaini</code> → 我爱你, <code>jintiantianqihenhao</code> → 今天天气很好); then the reading's own words and <strong>suggestions</strong> - longer words and idioms that start with what you typed (<code>yijian</code> → 一箭双雕) and words typed by their <strong>initials</strong> (<code>zg</code> → 中国, <code>wsm</code> → 为什么, <code>y</code> → 有). Pick a word that covers only the front and the rest stays, its candidates open at once. <code>'</code> separates syllables (<code>xi'an</code> → 西安), <code>ü</code> is <code>v</code> (<code>lv</code> → 绿), and <code>rq</code>, <code>sj</code>, <code>xq</code> give the date, time and weekday. Punctuation becomes Chinese (，。？！、“”‘’ - 「」『』 in traditional), except <code>.</code> <code>,</code> <code>:</code> right after a digit (3.14). The traditional layout uses Taiwan forms (裡, 為, 眾) and offers every traditional form of a character (发 → 發, 髮). Settings → <strong>Layout Options</strong> switches, per layout, the sentence candidate, the suggestions, the Chinese punctuation and fuzzy pinyin (z=zh, n=l, an=ang …), and picks the <strong>keys</strong>: full pinyin or a double-pinyin scheme - 小鹤 (Xiaohe), 自然码 (Ziranma) or 微软 (Microsoft), two keys per syllable. <code>v</code> then digits (Shift+V with double pinyin) is the <strong>V mode</strong>: <code>v123</code> → 一百二十三 / 壹佰贰拾叁, <code>v3.14</code> → 三点一四, <code>v2026.10.3</code> → a date, <code>v1+2*3</code> → 7. "Edit custom phrases…" opens <code>chinese-phrases.txt</code>: one line per phrase, letters then the text (<code>dz 北京市海淀区</code>), offered first. <strong>Emoji and symbols</strong> come after their word (<code>kaixin</code> → 开心 ☺ 😄, <code>dianhua</code> → ☎ 📞; names from Unicode CLDR), and the candidates show <strong>pinyin with tones</strong> (你 nǐ, 中国 zhōng guó); both can be switched off. Readings come from mozillazg's pinyin-data and phrase-pinyin-data, the order from jieba's word frequencies (all MIT), the traditional forms from OpenCC (Apache-2.0); the licenses are installed in <code>licenses\chinese-*</code> beside Jamotong. No native speaker has reviewed it yet.</p><ul><li>Limits: the typed side of a sequence dictionary is printable ASCII up to 32 characters, a candidate reading is up to 96 bytes of UTF-8, one entry emits up to 64 characters, and a dictionary holds up to 500,000 entries. A dictionary that uses a reading longer than 32 bytes is written as v2, which Jamotong 0.44 and older refuse to load rather than misread.</li><li><strong>Loading a layout checks its dictionary in full</strong> — the checksum, the key order and the key characters — so a damaged dictionary means the layout is not offered at all, wherever it came from. The check reads the whole file once per load (about 7 ms for 100,000 entries). <code>jamotong --check layout.jmt</code> runs exactly the same check and names the dictionary it used.</li></ul>
+<div class="nav"><a href="manual-02-everyday-use.html">← Prev</a><span class="sp"></span><a href="index.html">Contents</a><span class="sp"></span><span></span></div>
+</div></main>
+<script>(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('here-panel');function open(o){if(!p)return;p.hidden=!o;if(b)b.setAttribute('aria-expanded',o);}if(b)b.addEventListener('click',function(){open(p.hidden);});if(p)p.addEventListener('click',function(e){if(e.target.tagName==='A'&&e.target.getAttribute('href').charAt(0)==='#')open(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p&&!p.hidden){open(false);if(b)b.focus();}});document.addEventListener('click',function(e){if(p&&!p.hidden&&!p.contains(e.target)&&!(b&&b.contains(e.target)))open(false);});var bk=document.querySelector('.bar .back');if(bk)bk.addEventListener('click',function(e){if(history.length>1&&document.referrer){e.preventDefault();history.back();}});var box=document.getElementById('setbox');if(!box)return;var r=document.documentElement;function load(){try{return JSON.parse(localStorage.getItem('doc-read')||'{}');}catch(e){return {};}}function save(s){try{localStorage.setItem('doc-read',JSON.stringify(s));}catch(e){}}function css(n){return getComputedStyle(r).getPropertyValue(n).trim();}function col(i,v){var e=document.getElementById(i);if(e)e.value=v;}function paint(){var s=load();var t=s.theme||'auto',w=s.width==='fit'?'fit':'960';[].forEach.call(box.querySelectorAll('.segb[data-theme]'),function(x){x.setAttribute('aria-pressed',x.dataset.theme===t);});[].forEach.call(box.querySelectorAll('.segb[data-width]'),function(x){x.setAttribute('aria-pressed',x.dataset.width===w);});var ly=s.layout||'auto';[].forEach.call(box.querySelectorAll('.segb[data-layout]'),function(x){x.setAttribute('aria-pressed',x.dataset.layout===ly);});col('s-fg',s.fg||hex(css('--fg')));col('s-bg',s.bg||hex(css('--bg')));col('s-link',s.link||hex(css('--link')));}function hex(v){var m=v.match(/^rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/);if(!m)return v.charAt(0)==='#'?v:'#000000';return '#'+[1,2,3].map(function(i){return ('0'+parseInt(m[i],10).toString(16)).slice(-2);}).join('');}paint();[].forEach.call(box.querySelectorAll('.segb[data-width]'),function(x){x.addEventListener('click',function(){var s=load();if(x.dataset.width==='fit'){s.width='fit';r.setAttribute('data-measure','fit');}else{delete s.width;r.removeAttribute('data-measure');}save(s);setTimeout(paint,0);});});[].forEach.call(box.querySelectorAll('.segb[data-layout]'),function(x){x.addEventListener('click',function(){var s=load(),v=x.dataset.layout;if(v==='auto'){delete s.layout;r.removeAttribute('data-layout');}else{s.layout=v;r.setAttribute('data-layout',v);}save(s);var m=document.querySelector('meta[name=viewport]');var want=v==='desktop'?'width=1100':'width=device-width, initial-scale=1';if(m&&m.getAttribute('content')!==want)location.reload();else setTimeout(paint,0);});});[].forEach.call(box.querySelectorAll('.segb[data-theme]'),function(x){x.addEventListener('click',function(){var s=load();s.theme=x.dataset.theme;delete s.fg;delete s.bg;delete s.link;save(s);['--fg','--bg','--link'].forEach(function(n){r.style.removeProperty(n);});if(s.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',s.theme);setTimeout(paint,0);});});[['s-fg','--fg','fg'],['s-bg','--bg','bg'],['s-link','--link','link']].forEach(function(a){var e=document.getElementById(a[0]);if(e)e.addEventListener('input',function(){var s=load();s[a[2]]=this.value;save(s);r.style.setProperty(a[1],this.value);});});})();</script><script>
+(function(){
+  var q=document.getElementById('q'), out=document.getElementById('qr');
+  if(!q||!out) return;
+  var data=null, NONE="Nothing found";
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  function run(){
+    var v=q.value.trim().toLowerCase();
+    out.innerHTML='';
+    if(!v||!data) return;
+    var hits=[];
+    for(var i=0;i<data.length && hits.length<40;i++){
+      if(data[i][0].toLowerCase().indexOf(v)>=0) hits.push(data[i]);
+    }
+    if(!hits.length){ out.innerHTML='<li>'+NONE+'</li>'; return; }
+    out.innerHTML=hits.map(function(h){
+      return '<li><a href="'+h[1]+'">'+esc(h[0])+'</a>'+
+             (h[2]?'<span class="where">'+esc(h[2])+'</span>':'')+'</li>';
+    }).join('');
+  }
+  q.addEventListener('input',function(){
+    if(data){ run(); return; }
+    fetch('search-index.json').then(function(r){return r.json();})
+      .then(function(j){ data=j; run(); })
+      .catch(function(){ out.innerHTML='<li>'+NONE+'</li>'; });
+  });
+})();
+</script></body></html>
