@@ -6,14 +6,14 @@
 > **아카이브 및 리브랜딩 안내 — [RubraKey (루브라키)](https://github.com/rubidus-api/rubrakey)로 이동했습니다**
 >
 > 자모통(Jamotong)은 v0.76.10을 마지막으로 루브라(Rubra) 시리즈인 **루브라키(RubraKey)**로 리브랜딩되었으며, 이 저장소는 아카이브(읽기 전용) 처리됩니다.
-> 이후의 모든 개발, 새 릴리스, 문서, 이슈 제보는 **루브라키(RubraKey)**에서 계속됩니다.
 >
-> - **루브라키 홈페이지**: https://rubidus-api.github.io/rubrakey/
-> - **루브라키 GitHub**: https://github.com/rubidus-api/rubrakey
-> - **최신 릴리스 다운로드**: https://github.com/rubidus-api/rubrakey/releases
-> - **기존 자모통 완전 자동 삭제 도구 (v0.76.10)**: [홈페이지 직접 다운로드](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe) · [GitHub 릴리스](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)
+> | 이동 안내 | 바로가기 |
+> |---|---|
+> | **루브라키 홈페이지 (GitHub Pages)** | **[→ 루브라키 홈페이지(Pages) 바로가기](https://rubidus-api.github.io/rubrakey/)** (`https://rubidus-api.github.io/rubrakey/`) |
+> | **루브라키 GitHub 저장소** | **[→ 루브라키 GitHub 저장소 바로가기](https://github.com/rubidus-api/rubrakey)** · **[최신 릴리스](https://github.com/rubidus-api/rubrakey/releases)** |
+> | **기존 자모통 완전 자동 삭제 도구 (v0.76.10)** | **[⬇ jamotong-cleanup-0.76.10.exe 다운로드 (홈페이지)](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe)** · **[⬇ GitHub 릴리스 미러](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)** |
 >
-> 루브라키는 Windows 등록과 설정 경로(`%APPDATA%\RubraKey`)가 자모통과 독립적으로 분리되어 있습니다. 기존 자모통 사용자는 "설치된 앱"이나 아래 정리 도구로 자모통을 제거한 뒤 루브라키로 옮겨 가시기 바랍니다.
+> 루브라키는 Windows 등록과 설정 경로(`%APPDATA%\RubraKey`)가 자모통과 독립적으로 분리되어 있습니다. 기존 자모통 사용자는 "설치된 앱"이나 **[jamotong-cleanup-0.76.10.exe](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe)**로 자모통을 정리한 뒤 **[루브라키 홈페이지(Pages)](https://rubidus-api.github.io/rubrakey/)** 또는 **[루브라키 GitHub](https://github.com/rubidus-api/rubrakey)**로 옮겨 가시기 바랍니다.
 
 **순수 C23 + WinAPI 로 만든 Windows 10·11 용 한글 입력기(IME)** — 프레임워크도 외부 라이브러리도 없는
 TSF(Text Services Framework) 텍스트 서비스입니다. Windows 에서 한글을 치면서 작고, 인터넷 없이 돌고,
@@ -37,13 +37,15 @@ TSF(Text Services Framework) 텍스트 서비스입니다. Windows 에서 한글
 
 ## 다운로드
 
-> 새 설치와 업데이트는 **[루브라키(RubraKey) 릴리스](https://github.com/rubidus-api/rubrakey/releases)**에서 받으시기 바랍니다. 아래 표는 아카이브된 자모통의 마지막 판(v0.76.10)입니다.
+> [!WARNING]
+> **새 설치와 업데이트는 루브라키(RubraKey)로 이동했습니다:** **[루브라키 홈페이지(Pages)](https://rubidus-api.github.io/rubrakey/)**, **[루브라키 GitHub](https://github.com/rubidus-api/rubrakey)**, 또는 **[루브라키 릴리스](https://github.com/rubidus-api/rubrakey/releases)**를 이용해 주세요.
+> 기존 자모통 사용자는 먼저 **[⬇ jamotong-cleanup-0.76.10.exe (홈페이지 직접 다운로드)](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe)** (미러: **[GitHub 릴리스](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)**)로 기존 판을 모두 자동 삭제한 뒤 옮겨 가시기 바랍니다. 아래 표의 자모통 패키지는 아카이브된 마지막 판(v0.76.10)입니다.
 
-| | 최신 릴리스 (클릭 = 바로 다운로드) |
+| | 아카이브된 v0.76.10 릴리스 및 삭제 도구 |
 |---|---|
-| **자모통 설치 패키지 (권장)** | **[jamotong-0.76.10.msi](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.msi)** — 두 번 눌러 설치(영어·한국어, 폴더 선택). **파일 하나**: 구성 요소 페이지에서 중국어 간체·번체·일본어를 체크하면 함께 설치됩니다(셋 다 약 21MB). 제거는 "설치된 앱"에서 |
+| **⬇ 기존 자모통 완전 자동 삭제 도구 (기존 사용자 권장)** | **[jamotong-cleanup-0.76.10.exe (홈페이지)](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe)** · **[GitHub 릴리스](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)** — 이 PC 에서 자모통의 **모든 판**을 지웁니다: 설치본, 예전 언어 팩, 설치기 없이 한 등록(zip), 옛 IMM32 입력기와 그것들이 남긴 것. 내 설정은 칸을 체크할 때만. zip 을 푼 폴더에서는 `jamotong*` 파일을 지우고, README·LICENSE 같은 흔한 이름은 폴더 이름이 `Jamotong` 또는 `jamotong-<판>` 이고 그 안에 프로그램이 있을 때만 지웁니다(`jamotong_ime` 같은 소스 폴더 등은 그대로 두고 기록합니다). 실행 → 관리자 확인 → 모두 지우기; 재부팅하라고 하면 재부팅한 뒤 다시 실행하세요 |
+| 자모통 설치 패키지 (아카이브) | [jamotong-0.76.10.msi](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.msi) — 두 번 눌러 설치(영어·한국어, 폴더 선택). **파일 하나**: 구성 요소 페이지에서 중국어 간체·번체·일본어를 체크하면 함께 설치됩니다(셋 다 약 21MB). 제거는 "설치된 앱"에서 |
 | 자모통 zip (설치기 없음) | [jamotong-0.76.10.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.zip) — 같은 파일만 담았습니다. 손으로 두고 등록합니다([설치와 제거](https://rubidus-api.github.io/jamotong_ime/ko/manual/manual-01-install.html) 참고) |
-| 정리 도구 | [jamotong-cleanup-0.76.10.exe](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe) — 이 PC 에서 자모통의 **모든 판**을 지웁니다: 설치본, 예전 언어 팩, 설치기 없이 한 등록(zip), 옛 IMM32 입력기와 그것들이 남긴 것. 내 설정은 칸을 체크할 때만. zip 을 푼 폴더에서는 `jamotong*` 파일을 지우고, README·LICENSE 같은 흔한 이름은 폴더 이름이 `Jamotong` 또는 `jamotong-<판>` 이고 그 안에 프로그램이 있을 때만 지웁니다(`jamotong_ime` 같은 소스 폴더 등은 그대로 두고 기록합니다). 실행 → 관리자 확인 → 모두 지우기; 재부팅하라고 하면 재부팅한 뒤 다시 실행하세요 |
 | 입력기 목록 복구 도구 | [jamotong-ime-list-repair-0.18.0.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.18.0/jamotong-ime-list-repair-0.18.0.zip) — Win+Space 에 설치 안 한 IME 가 잔뜩 보일 때 (README 동봉) |
 
 전체 버전 목록·릴리스 노트: [Releases](https://github.com/rubidus-api/jamotong_ime/releases)

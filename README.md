@@ -3,17 +3,17 @@
 # Jamotong (자모통)
 
 > [!IMPORTANT]
-> **Archived & Rebranded to [RubraKey](https://github.com/rubidus-api/rubrakey)**
+> **Archived & Rebranded — Move to [RubraKey](https://github.com/rubidus-api/rubrakey)**
 >
-> Jamotong has been rebranded as **RubraKey** (part of the Rubra series) after v0.76.10, and this repository is archived (read-only).
-> All ongoing development, new releases, documentation, and issue tracking have moved to **RubraKey**:
+> Jamotong (developed up to v0.76.10) has been rebranded as **RubraKey** (Rubra series), and this repository is archived (read-only).
 >
-> - **Homepage**: https://rubidus-api.github.io/rubrakey/
-> - **GitHub Repository**: https://github.com/rubidus-api/rubrakey
-> - **Latest Releases**: https://github.com/rubidus-api/rubrakey/releases
-> - **Jamotong Complete Removal Tool (v0.76.10)**: [Homepage direct download](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe) · [GitHub Releases](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)
+> | Destination | Link |
+> |---|---|
+> | **RubraKey Homepage (GitHub Pages)** | **[→ Open RubraKey Homepage (Pages)](https://rubidus-api.github.io/rubrakey/)** (`https://rubidus-api.github.io/rubrakey/`) |
+> | **RubraKey GitHub Repository** | **[→ Open RubraKey on GitHub](https://github.com/rubidus-api/rubrakey)** · **[Latest Releases](https://github.com/rubidus-api/rubrakey/releases)** |
+> | **Jamotong Complete Auto-Removal Tool (v0.76.10)** | **[⬇ Download jamotong-cleanup-0.76.10.exe (Homepage)](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe)** · **[⬇ GitHub Releases Mirror](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)** |
 >
-> RubraKey uses an independent Windows registration and settings folder (`%APPDATA%\RubraKey`). Existing Jamotong users should uninstall Jamotong (via Installed apps or the cleanup tool below) and switch to RubraKey.
+> RubraKey uses an independent Windows registration and settings folder (`%APPDATA%\RubraKey`). Existing Jamotong users should uninstall Jamotong (via Installed apps or **[jamotong-cleanup-0.76.10.exe](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe)**) and switch to **[RubraKey Homepage (Pages)](https://rubidus-api.github.io/rubrakey/)** or **[RubraKey GitHub](https://github.com/rubidus-api/rubrakey)**.
 
 **A Korean (Hangul) input method for Windows 10 and 11 in pure C23 + WinAPI** — a TSF (Text
 Services Framework) text service with no frameworks and no external libraries, for anyone who types
@@ -43,13 +43,15 @@ Korean on Windows and wants a small, offline IME whose keyboard layouts are plai
 
 ## Download
 
-> For new installs and updates, download from **[RubraKey Releases](https://github.com/rubidus-api/rubrakey/releases)**. The table below is the final archived Jamotong v0.76.10 release.
+> [!WARNING]
+> **New installs & updates have moved to RubraKey:** visit **[RubraKey Homepage (Pages)](https://rubidus-api.github.io/rubrakey/)**, **[RubraKey GitHub](https://github.com/rubidus-api/rubrakey)**, or **[RubraKey Releases](https://github.com/rubidus-api/rubrakey/releases)**.
+> Existing Jamotong users can remove every old version automatically first with **[⬇ jamotong-cleanup-0.76.10.exe (Homepage direct)](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe)** (mirror: **[GitHub Releases](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)**). The Jamotong packages below are the final archived v0.76.10 release.
 
-| | Latest release (direct download) |
+| | Archived v0.76.10 release & removal tool |
 |---|---|
-| **Jamotong installer package (recommended)** | **[jamotong-0.76.10.msi](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.msi)** — double-click to install (English or Korean, you choose the folder). **One file**: tick Chinese Simplified, Chinese Traditional or Japanese on the features page to install them too (about 21 MB with all three); remove it from Installed apps |
+| **⬇ Complete automatic removal tool (recommended for existing Jamotong users)** | **[jamotong-cleanup-0.76.10.exe (Homepage)](https://rubidus-api.github.io/jamotong_ime/downloads/jamotong-cleanup-0.76.10.exe)** · **[GitHub Releases](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe)** — removes **every version** of Jamotong from this PC: the installer, the old language packs, a registration without an installer (zip), the old IMM32 input method and what they left; your settings only if you tick the box. In a folder you unpacked the zip into it removes the `jamotong*` files, and common names such as README or LICENSE only if the folder is named `Jamotong` or `jamotong-<version>` and the program is in it (anything else, such as a source folder `jamotong_ime`, is left in place and logged). Run it, approve the administrator prompt, Remove all; if it asks for a restart, restart and run it again |
+| Jamotong installer package (archived) | [jamotong-0.76.10.msi](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.msi) — double-click to install (English or Korean, you choose the folder). **One file**: tick Chinese Simplified, Chinese Traditional or Japanese on the features page to install them too (about 21 MB with all three); remove it from Installed apps |
 | Jamotong zip (no installer) | [jamotong-0.76.10.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-0.76.10.zip) — the same files, to place and register by hand (see [Installing and removing](https://rubidus-api.github.io/jamotong_ime/en/manual/manual-01-install.html)) |
-| Cleanup tool | [jamotong-cleanup-0.76.10.exe](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.76.10/jamotong-cleanup-0.76.10.exe) — removes **every version** of Jamotong from this PC: the installer, the old language packs, a registration without an installer (zip), the old IMM32 input method and what they left; your settings only if you tick the box. In a folder you unpacked the zip into it removes the `jamotong*` files, and common names such as README or LICENSE only if the folder is named `Jamotong` or `jamotong-<version>` and the program is in it (anything else, such as a source folder `jamotong_ime`, is left in place and logged). Run it, approve the administrator prompt, Remove all; if it asks for a restart, restart and run it again |
 | Input-list repair tool | [jamotong-ime-list-repair-0.18.0.zip](https://github.com/rubidus-api/jamotong_ime/releases/download/v0.18.0/jamotong-ime-list-repair-0.18.0.zip) — when Win+Space shows IMEs you never installed (README inside) |
 
 All versions and release notes: [Releases](https://github.com/rubidus-api/jamotong_ime/releases)
